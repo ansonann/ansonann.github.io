@@ -90,10 +90,10 @@
     .section-en { font-family: var(--font-display); font-style: italic; font-size: 0.92rem; color: var(--ink-muted); letter-spacing: 0.06em; }
     .groupbuy-card { position: relative; overflow: hidden; border: 1.5px solid color-mix(in srgb, var(--accent) 42%, var(--border)); background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 7%, var(--surface)) 0%, var(--surface) 58%, color-mix(in srgb, var(--slate) 5%, var(--surface)) 100%); box-shadow: 0 14px 36px rgba(180, 90, 56, 0.12); padding: 20px; }
     .groupbuy-card:hover { box-shadow: 0 18px 44px rgba(180, 90, 56, 0.18); border-color: color-mix(in srgb, var(--accent) 65%, var(--border)); }
-    .gb-grid { display: grid; grid-template-columns: 1fr; gap: 18px; align-items: center; }
-    @media (min-width: 600px) { .gb-grid { grid-template-columns: 220px minmax(0, 1fr); gap: 22px; } }
-    .lookbook-wrap { display: flex; flex-direction: column; gap: 8px; }
-    .lookbook-stage { position: relative; width: 100%; aspect-ratio: 3 / 4; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-subtle); border: 1px solid var(--border); cursor: zoom-in; }
+    .gb-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: center; }
+    .lookbook-wrap { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 260px; min-width: 0; margin: 0 auto; }
+    .lookbook-stage { position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 52dvh; border-radius: var(--radius-md); overflow: hidden; background: var(--bg-subtle); border: 1px solid var(--border); cursor: zoom-in; }
+    @media (min-width: 600px) { .gb-grid { grid-template-columns: 220px minmax(0, 1fr); gap: 22px; } .lookbook-wrap { max-width: none; margin: 0; } .lookbook-stage { max-height: none; } }
     .lookbook-stage.is-video { cursor: default; background: #141210; }
     .lookbook-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none; transform: scale(1.04); transition: opacity 0.55s ease, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
     .lookbook-slide.active { opacity: 1; pointer-events: auto; transform: scale(1); z-index: 1; }
@@ -116,7 +116,7 @@
     .lookbook-thumb-video { background: linear-gradient(145deg, #2B2420, #4A332A); color: #FFFDF9; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 0.62rem; font-weight: 600; letter-spacing: 0.04em; }
     .lookbook-thumb img { width: 100%; height: 100%; object-fit: cover; }
     .lookbook-thumb.active, .lookbook-thumb:hover { opacity: 1; border-color: var(--accent); transform: translateY(-1px); }
-    .gb-info { display: flex; flex-direction: column; gap: 12px; }
+    .gb-info { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
     .live-badge { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; padding: 5px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-size: 0.76rem; font-weight: 600; letter-spacing: 0.04em; }
     .pulse-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); position: relative; flex-shrink: 0; }
     .pulse-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; border: 2px solid var(--accent); animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
@@ -323,7 +323,7 @@
                 <span id="gbStatusText">12月限定團購・即將開跑</span>
               </span>
               <h3 class="gb-title">棉褲 × 棉外套套裝團購</h3>
-              <p class="gb-desc">實穿好搭的秋冬重磅棉質套裝，灰與黑兩色隨性混搭都好看。先看左側 Reels 影片介紹，再切換實拍圖點擊放大看版型細節。</p>
+              <p class="gb-desc">實穿好搭的秋冬重磅棉質套裝，灰與黑兩色隨性混搭都好看。先看介紹影片，再切換實拍圖點擊放大看版型細節。</p>
               <div class="gb-tags">
                 <span class="gb-tag">灰 / 黑兩色</span>
                 <span class="gb-tag">修飾寬版剪裁</span>
