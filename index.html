@@ -8,18 +8,18 @@
   <meta name="description" content="邱梓宸 ANSON CHIU 官方網站｜PodCast、YouTube 與官方社群入口。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://ansonann.pages.dev/" />
-  <meta property="og:site_name" content="ANSON CHIU" />
-  <meta property="og:title" content="ANSON CHIU" />
+  <meta property="og:site_name" content="ANSON CHIU Official Website" />
+  <meta property="og:title" content="ANSON CHIU Official Website" />
   <meta property="og:description" content="邱梓宸 ANSON CHIU 官方網站｜PodCast、YouTube 與官方社群入口。" />
   <meta property="og:image" content="https://ansonann.pages.dev/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="ANSON CHIU" />
+  <meta name="twitter:title" content="ANSON CHIU Official Website" />
   <meta name="twitter:image" content="https://ansonann.pages.dev/og-image.png" />
-  <link rel="shortcut icon" href="./favicon.ico?v=2" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./favicon.png?v=2" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=2" />
+  <link rel="shortcut icon" href="/favicon.ico?v=2" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png?v=2" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet" />
@@ -888,9 +888,20 @@
 
       mobileMenuToggle.addEventListener('click', () => setMobileMenu(!mobileAccordion.classList.contains('is-open')));
 
-      function switchPage(target) {
-        const valid = ['home', 'groupbuy', 'about', 'media', 'links'];
-        activePageId = valid.includes(target) ? target : 'home';
+      const validPages = ['home', 'groupbuy', 'about', 'media', 'links'];
+
+      function getPageFromUrl() {
+        const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
+        if (validPages.includes(hash)) return hash;
+        if (window.location.protocol !== 'file:') {
+          const pathname = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+          if (validPages.includes(pathname)) return pathname;
+        }
+        return 'home';
+      }
+
+      function switchPage(target, historyMode = 'push') {
+        activePageId = validPages.includes(target) ? target : 'home';
         pages.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-page') === activePageId));
         navTriggers.forEach((btn) => {
           if (btn.classList.contains('sidebar-brand') || btn.classList.contains('mobile-brand')) return;
@@ -899,7 +910,20 @@
         document.body.classList.toggle('page-home', activePageId === 'home');
         setMobileMenu(false);
         window.scrollTo({ top: 0, behavior: 'instant' });
-        if (window.location.hash !== '#' + activePageId) history.replaceState(null, '', '#' + activePageId);
+
+        if (historyMode !== 'none') {
+          try {
+            if (window.location.protocol !== 'file:') {
+              const nextPath = activePageId === 'home' ? '/' : '/' + activePageId;
+              if (window.location.pathname !== nextPath || window.location.hash) {
+                if (historyMode === 'push') history.pushState({ page: activePageId }, '', nextPath);
+                else history.replaceState({ page: activePageId }, '', nextPath);
+              }
+            } else if (window.location.hash !== '#' + activePageId) {
+              history.replaceState(null, '', '#' + activePageId);
+            }
+          } catch (e) {}
+        }
 
         if (activePageId === 'groupbuy') {
           if (gbIndex === 0 && ytPlayer && ytReady) {
@@ -915,13 +939,12 @@
         }
       }
 
-      navTriggers.forEach((btn) => btn.addEventListener('click', () => switchPage(btn.getAttribute('data-target'))));
-      window.addEventListener('hashchange', () => {
-        const hash = window.location.hash.replace('#', '');
-        if (hash) switchPage(hash);
-      });
-      const initialHash = window.location.hash.replace('#', '');
-      if (initialHash) switchPage(initialHash);
+      navTriggers.forEach((btn) => btn.addEventListener('click', () => switchPage(btn.getAttribute('data-target'), 'push')));
+      window.addEventListener('popstate', () => switchPage(getPageFromUrl(), 'none'));
+      window.addEventListener('hashchange', () => switchPage(getPageFromUrl(), 'replace'));
+      const initialPage = getPageFromUrl();
+      if (initialPage !== 'home' || window.location.hash) switchPage(initialPage, 'replace');
+
 
       // Podcast Modal
       const podcastModal = document.getElementById('podcastModal');
