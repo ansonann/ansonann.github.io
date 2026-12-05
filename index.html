@@ -84,6 +84,14 @@
     .main { margin-left: var(--sidebar-w); min-height: 100vh; background: var(--bg); }
     .page { display: none; min-height: 100vh; }
     .page.is-active { display: block; }
+    html[data-init-page] #page-home { display: none !important; }
+    html[data-init-page="groupbuy"] #page-groupbuy,
+    html[data-init-page="about"] #page-about,
+    html[data-init-page="media"] #page-media,
+    html[data-init-page="links"] #page-links { display: block !important; }
+    html[data-init-page] body.page-home .mobile-header { background: var(--bg); }
+    html[data-init-page] body.page-home .mobile-giant-wordmark { display: none !important; }
+
 
     /* Common Editorial Components */
     .btn-mono { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid var(--line-strong); background: var(--bg); color: var(--ink); font-size: 12px; font-weight: 500; letter-spacing: 0.08em; padding: 11px 20px; transition: background-color 0.18s ease, color 0.18s ease; }
@@ -146,6 +154,31 @@
     .gb-thumb--video { background: var(--ink); color: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 11px; font-weight: 500; letter-spacing: 0.08em; }
     .gb-thumb-num { position: absolute; left: 0; bottom: 0; background: var(--ink); color: var(--bg); font-size: 10px; padding: 2px 5px; letter-spacing: 0.06em; }
     .gb-buy-box { border-top: 1px solid var(--line-strong); padding-top: 28px; }
+    .gb-countdown-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 14px 0 16px; }
+    .gb-cd-cell { padding: 14px 4px; text-align: center; }
+    .gb-cd-cell:not(:last-child) { border-right: 1px solid var(--line); }
+    .gb-cd-num { display: block; font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 600; line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--ink); }
+    .gb-cd-unit { display: block; margin-top: 5px; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); }
+    .gb-progress-wrap { margin: 0 0 20px; }
+    .gb-progress-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
+    .gb-progress-pct { color: var(--ink); font-weight: 500; letter-spacing: 0.04em; white-space: nowrap; }
+    .gb-progress-track { width: 100%; height: 2px; background: #e5e5e5; overflow: hidden; }
+    .gb-progress-fill { height: 100%; width: 100%; background: var(--ink); transition: width 0.5s ease; }
+    .btn-mono--disabled { opacity: 0.42; pointer-events: none; cursor: not-allowed; }
+    #gbStatusLabel { color: #C81E1E; font-size: 16px; font-weight: 700; letter-spacing: 0.12em; margin-bottom: 10px; }
+    #gbStatusLabel.is-closed { color: var(--ink-muted); }
+    .gb-cta-sheen { position: relative; overflow: hidden; }
+    .gb-cta-sheen::after { content: ""; position: absolute; top: 0; left: -120%; width: 65%; height: 100%; background: linear-gradient(110deg, transparent 15%, rgba(255, 255, 255, 0.24) 50%, transparent 85%); transform: skewX(-18deg); pointer-events: none; animation: gbSheen 4.2s ease-in-out infinite; }
+    .gb-cta-sheen.btn-mono--disabled::after { display: none; }
+    @keyframes gbSheen { 0%, 62% { left: -120%; } 100% { left: 165%; } }
+    .gb-sticky-bar { display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 250; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-top: 1px solid var(--ink); padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); align-items: center; justify-content: space-between; gap: 14px; }
+    .gb-sticky-info { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+    .gb-sticky-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; color: #C81E1E; line-height: 1.2; }
+    .gb-sticky-label.is-closed { color: var(--ink-muted); }
+    .gb-sticky-time { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.2; }
+    .gb-sticky-btn { flex-shrink: 0; padding: 11px 18px; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+
+
     .gb-live-note { margin: 0 0 18px; font-size: 13px; color: var(--ink-body); }
     .gb-url-hint { margin: 12px 0 0; font-size: 12px; color: var(--ink-muted); letter-spacing: 0.02em; }
 
@@ -191,6 +224,13 @@
 
     /* Responsive Mobile < 992px */
     @media (max-width: 991px) {
+      body.page-groupbuy .gb-sticky-bar { display: flex; }
+      body.page-groupbuy #page-groupbuy .page-inner { padding-bottom: 108px; }
+      html[data-init-page] body.page-home .main { padding-top: var(--mobile-bar-h); }
+      html[data-init-page="groupbuy"] .gb-sticky-bar { display: flex; }
+      html[data-init-page="groupbuy"] #page-groupbuy .page-inner { padding-bottom: 108px; }
+
+
       .sidebar { display: none; }
       .mobile-header { display: flex; }
       .mobile-accordion { display: block; }
@@ -212,7 +252,22 @@
       .toast { right: 16px; left: 16px; bottom: 20px; text-align: center; }
     }
   </style>
+  <script>
+    (function () {
+      var valid = ['home', 'groupbuy', 'about', 'media', 'links'];
+      var hash = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
+      var page = valid.indexOf(hash) !== -1 ? hash : '';
+      if (!page && window.location.protocol !== 'file:') {
+        var path = (window.location.pathname || '').replace(/^\/+|\/+$/g, '').toLowerCase();
+        if (valid.indexOf(path) !== -1) page = path;
+      }
+      if (page && page !== 'home') {
+        document.documentElement.setAttribute('data-init-page', page);
+      }
+    })();
+  </script>
 </head>
+
 <body class="page-home">
   <!-- Desktop Fixed Left Sidebar -->
     <aside class="sidebar" aria-label="主導覽選單">
@@ -344,17 +399,37 @@
               </div>
             </div>
             <div class="gb-buy-box">
-              <p class="gb-section-label" id="gbStatusLabel" data-i18n="gb_status_live">現正開賣 · 團購現正開放中</p>
+              <p class="gb-section-label" id="gbStatusLabel" data-i18n="gb_status_live">限時團購中</p>
+              <div class="gb-countdown-grid" id="gbCountdown" aria-live="polite">
+                <div class="gb-cd-cell"><span class="gb-cd-num" id="gbCdDays">--</span><span class="gb-cd-unit" data-i18n="cd_days">天</span></div>
+                <div class="gb-cd-cell"><span class="gb-cd-num" id="gbCdHours">--</span><span class="gb-cd-unit" data-i18n="cd_hours">時</span></div>
+                <div class="gb-cd-cell"><span class="gb-cd-num" id="gbCdMins">--</span><span class="gb-cd-unit" data-i18n="cd_mins">分</span></div>
+                <div class="gb-cd-cell"><span class="gb-cd-num" id="gbCdSecs">--</span><span class="gb-cd-unit" data-i18n="cd_secs">秒</span></div>
+              </div>
+              <div class="gb-progress-wrap">
+                <div class="gb-progress-meta">
+                  <span id="gbDeadlineLabel" data-i18n="gb_deadline">結單倒數 · 12/10 23:59 截止</span>
+                  <span class="gb-progress-pct" id="gbProgressPct">剩餘 --%</span>
+                </div>
+                <div class="gb-progress-track">
+                  <div class="gb-progress-fill" id="gbProgressFill"></div>
+                </div>
+              </div>
               <div id="gbLiveWrap">
-                <p class="gb-live-note" data-i18n="gb_live_note">團購現正開放下單中，點擊下方按鈕前往官方團購頁。</p>
-                <a class="btn-mono btn-mono--solid" href="https://wantitall.bvshop.tw/one/ansonann_" target="_blank" rel="noopener noreferrer" data-i18n="gb_live_btn">前往官方團購頁下單 ↗</a>
-                <p class="gb-url-hint" data-i18n="gb_hint_live">官方團購頁：https://wantitall.bvshop.tw/one/ansonann_</p>
+                <a class="btn-mono btn-mono--solid gb-cta-sheen" id="gbOrderBtn" href="https://wantitall.bvshop.tw/one/ansonann_" target="_blank" rel="noopener noreferrer" data-i18n="gb_live_btn">前往官方團購頁下單 ↗</a>
               </div>
             </div>
           </div>
         </div>
       </div>
     </section>
+    <div class="gb-sticky-bar" id="gbStickyBar" aria-label="限時團購快速下單">
+      <div class="gb-sticky-info">
+        <span class="gb-sticky-label" id="gbStickyStatus" data-i18n="gb_status_live">限時團購中</span>
+        <span class="gb-sticky-time" id="gbStickyTime">--天 --:--:--</span>
+      </div>
+      <a class="btn-mono btn-mono--solid gb-cta-sheen gb-sticky-btn" id="gbStickyBtn" href="https://wantitall.bvshop.tw/one/ansonann_" target="_blank" rel="noopener noreferrer" data-i18n="gb_sticky_btn">立即下單 ↗</a>
+    </div>
 
     <!-- PAGE 3: ABOUT -->
     <section class="page" id="page-about" data-page="about">
@@ -497,7 +572,13 @@
           gb_play: '播放',
           gb_video_short: '影片介紹',
           gb_status_wait: '開賣倒數 · 12/6 00:00 準時開賣',
-          gb_status_live: '現正開賣 · 團購現正開放中',
+          gb_status_live: '限時團購中',
+          gb_status_closed: '本檔團購已結單',
+          gb_deadline: '結單倒數 · 12/10 23:59 截止',
+          gb_remain_prefix: '剩餘 ',
+          gb_remain_suffix: '%',
+          gb_closed_btn: '本檔團購已截止',
+          gb_sticky_btn: '立即下單 ↗',
           cd_days: '天',
           cd_hours: '時',
           cd_mins: '分',
@@ -561,7 +642,13 @@
           gb_play: '播放',
           gb_video_short: '视频介绍',
           gb_status_wait: '开卖倒计时 · 12/6 00:00 准时开卖',
-          gb_status_live: '现正开卖 · 团购现正开放中',
+          gb_status_live: '限时团购中',
+          gb_status_closed: '本档团购已结单',
+          gb_deadline: '结单倒计时 · 12/10 23:59 截止',
+          gb_remain_prefix: '剩余 ',
+          gb_remain_suffix: '%',
+          gb_closed_btn: '本档团购已截止',
+          gb_sticky_btn: '立即下单 ↗',
           cd_days: '天',
           cd_hours: '时',
           cd_mins: '分',
@@ -625,7 +712,13 @@
           gb_play: 'PLAY',
           gb_video_short: 'VIDEO',
           gb_status_wait: 'OPENING COUNTDOWN · DEC 6 00:00 (UTC+8)',
-          gb_status_live: 'NOW OPEN · GROUP BUY LIVE',
+          gb_status_live: 'LIMITED GROUP BUY LIVE',
+          gb_status_closed: 'GROUP BUY CLOSED',
+          gb_deadline: 'CLOSES DEC 10 · 23:59 (UTC+8)',
+          gb_remain_prefix: '',
+          gb_remain_suffix: '% LEFT',
+          gb_closed_btn: 'GROUP BUY CLOSED',
+          gb_sticky_btn: 'SHOP NOW ↗',
           cd_days: 'DAYS',
           cd_hours: 'HRS',
           cd_mins: 'MIN',
@@ -725,7 +818,7 @@
       }
 
       document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.addEventListener('click', () => applyLanguage(btn.getAttribute('data-lang'), true));
+        btn.addEventListener('click', () => { applyLanguage(btn.getAttribute('data-lang'), true); if (typeof updateGroupBuyCountdown === 'function') updateGroupBuyCountdown(); });
       });
 
       const toastEl = document.getElementById('toast');
@@ -902,12 +995,14 @@
 
       function switchPage(target, historyMode = 'push') {
         activePageId = validPages.includes(target) ? target : 'home';
+        document.documentElement.removeAttribute('data-init-page');
         pages.forEach((p) => p.classList.toggle('is-active', p.getAttribute('data-page') === activePageId));
         navTriggers.forEach((btn) => {
           if (btn.classList.contains('sidebar-brand') || btn.classList.contains('mobile-brand')) return;
           btn.classList.toggle('is-active', btn.getAttribute('data-target') === activePageId);
         });
         document.body.classList.toggle('page-home', activePageId === 'home');
+        document.body.classList.toggle('page-groupbuy', activePageId === 'groupbuy');
         setMobileMenu(false);
         window.scrollTo({ top: 0, behavior: 'instant' });
 
@@ -1001,7 +1096,116 @@
         homeGalleryEl.querySelectorAll('img').forEach((img) => { img.setAttribute('draggable', 'false'); });
       }
 
-          applyLanguage(currentLang, false);
+      // Group Buy Countdown & Minimalist Black-Line Progress Bar (Synced to Server UTC+8)
+      const GB_START_MS = new Date('2026-12-06T00:00:00+08:00').getTime();
+      const GB_END_MS = new Date('2026-12-10T23:59:59+08:00').getTime();
+      const gbCdDaysEl = document.getElementById('gbCdDays');
+      const gbCdHoursEl = document.getElementById('gbCdHours');
+      const gbCdMinsEl = document.getElementById('gbCdMins');
+      const gbCdSecsEl = document.getElementById('gbCdSecs');
+      const gbProgressFillEl = document.getElementById('gbProgressFill');
+      const gbProgressPctEl = document.getElementById('gbProgressPct');
+      const gbStatusLabelEl = document.getElementById('gbStatusLabel');
+      const gbOrderBtnEl = document.getElementById('gbOrderBtn');
+      const gbStickyStatusEl = document.getElementById('gbStickyStatus');
+      const gbStickyTimeEl = document.getElementById('gbStickyTime');
+      const gbStickyBtnEl = document.getElementById('gbStickyBtn');
+
+      let serverTimeBaseMs = null;
+      let perfTimeBaseMs = 0;
+
+      function getAuthoritativeNow() {
+        if (serverTimeBaseMs !== null) {
+          return serverTimeBaseMs + (performance.now() - perfTimeBaseMs);
+        }
+        return Date.now();
+      }
+
+      async function syncServerTime() {
+        if (window.location.protocol === 'file:') return;
+        try {
+          const reqStart = performance.now();
+          const res = await fetch('/favicon.ico?ts=' + Math.random().toString(36).slice(2), { method: 'HEAD', cache: 'no-store' });
+          const reqEnd = performance.now();
+          const dateHdr = res.headers.get('Date');
+          if (dateHdr) {
+            const parsed = Date.parse(dateHdr);
+            if (!Number.isNaN(parsed)) {
+              serverTimeBaseMs = parsed + (reqEnd - reqStart) / 2;
+              perfTimeBaseMs = reqEnd;
+              updateGroupBuyCountdown();
+            }
+          }
+        } catch (e) {}
+      }
+
+      function updateGroupBuyCountdown() {
+        if (!gbCdDaysEl || !gbProgressFillEl) return;
+        const now = getAuthoritativeNow();
+        const total = Math.max(1, GB_END_MS - GB_START_MS);
+        const remaining = Math.max(0, GB_END_MS - now);
+
+        const totalSec = Math.floor(remaining / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const mins = Math.floor((totalSec % 3600) / 60);
+        const secs = totalSec % 60;
+
+        const dStr = String(days).padStart(2, '0');
+        const hStr = String(hours).padStart(2, '0');
+        const mStr = String(mins).padStart(2, '0');
+        const sStr = String(secs).padStart(2, '0');
+
+        gbCdDaysEl.textContent = dStr;
+        gbCdHoursEl.textContent = hStr;
+        gbCdMinsEl.textContent = mStr;
+        gbCdSecsEl.textContent = sStr;
+
+        if (gbStickyTimeEl) {
+          gbStickyTimeEl.textContent = dStr + t('cd_days') + ' ' + hStr + ':' + mStr + ':' + sStr;
+        }
+
+        const rawPct = Math.max(0, Math.min(100, (remaining / total) * 100));
+        const displayPct = remaining > 0 ? Math.max(1, Math.round(rawPct)) : 0;
+        const barWidth = remaining > 0 ? Math.max(2, rawPct) : 0;
+
+        gbProgressFillEl.style.width = barWidth.toFixed(2) + '%';
+        if (gbProgressPctEl) {
+          gbProgressPctEl.textContent = t('gb_remain_prefix') + displayPct + t('gb_remain_suffix');
+        }
+
+        if (remaining <= 0) {
+          if (gbStatusLabelEl) { gbStatusLabelEl.textContent = t('gb_status_closed'); gbStatusLabelEl.classList.add('is-closed'); }
+          if (gbStickyStatusEl) { gbStickyStatusEl.textContent = t('gb_status_closed'); gbStickyStatusEl.classList.add('is-closed'); }
+          if (gbOrderBtnEl) {
+            gbOrderBtnEl.textContent = t('gb_closed_btn');
+            gbOrderBtnEl.classList.add('btn-mono--disabled');
+            gbOrderBtnEl.removeAttribute('href');
+          }
+          if (gbStickyBtnEl) {
+            gbStickyBtnEl.textContent = t('gb_closed_btn');
+            gbStickyBtnEl.classList.add('btn-mono--disabled');
+            gbStickyBtnEl.removeAttribute('href');
+          }
+        } else {
+          if (gbStatusLabelEl) { gbStatusLabelEl.textContent = t('gb_status_live'); gbStatusLabelEl.classList.remove('is-closed'); }
+          if (gbStickyStatusEl) { gbStickyStatusEl.textContent = t('gb_status_live'); gbStickyStatusEl.classList.remove('is-closed'); }
+          if (gbOrderBtnEl) {
+            gbOrderBtnEl.textContent = t('gb_live_btn');
+            gbOrderBtnEl.classList.remove('btn-mono--disabled');
+          }
+          if (gbStickyBtnEl) {
+            gbStickyBtnEl.textContent = t('gb_sticky_btn');
+            gbStickyBtnEl.classList.remove('btn-mono--disabled');
+          }
+        }
+      }
+      applyLanguage(currentLang, false);
+      updateGroupBuyCountdown();
+      setInterval(updateGroupBuyCountdown, 1000);
+      syncServerTime();
+      document.addEventListener('visibilitychange', () => { if (!document.hidden) syncServerTime(); });
+
     })();
   </script>
 </body>
