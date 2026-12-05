@@ -741,8 +741,11 @@
         const videoActive = isVideoSlide(currentSlide);
         slides.forEach((s, i) => s.classList.toggle('active', i === currentSlide));
         thumbs.forEach((t, i) => t.classList.toggle('active', i === currentSlide));
-        if (thumbs[currentSlide] && thumbs[currentSlide].scrollIntoView) {
-          thumbs[currentSlide].scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+        const activeThumb = thumbs[currentSlide];
+        const thumbsWrap = activeThumb && activeThumb.parentElement;
+        if (activeThumb && thumbsWrap) {
+          const targetLeft = activeThumb.offsetLeft - (thumbsWrap.clientWidth - activeThumb.offsetWidth) / 2;
+          thumbsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
         }
         if (lookbookStage) lookbookStage.classList.toggle('is-video', videoActive);
         if (lookbookCaptionBar) lookbookCaptionBar.classList.toggle('is-hidden', videoActive);
