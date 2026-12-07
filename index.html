@@ -209,6 +209,22 @@
     .gb-sticky-label.is-closed { color: var(--ink-muted); }
     .gb-sticky-time { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.2; }
     .gb-sticky-btn { flex-shrink: 0; padding: 11px 18px; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+    .gb-guide-section { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line-strong); }
+    .gb-guide-title { margin: 0 0 24px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
+    .gb-ref-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
+    .gb-ref-card { margin: 0; border: 1px solid var(--line); background: var(--bg); display: flex; flex-direction: column; overflow: hidden; }
+    .gb-ref-media { width: 100%; aspect-ratio: 3 / 4; display: flex; align-items: center; justify-content: center; background: #fafafa; cursor: zoom-in; overflow: hidden; }
+    .gb-ref-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gb-ref-media--contain { background: #ffffff; padding: 8px; }
+    .gb-ref-media--contain img { object-fit: contain; }
+    .gb-ref-media--video { background: #000000; cursor: default; }
+    .gb-ref-media--video iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .gb-ref-cap { padding: 12px 14px; border-top: 1px solid var(--line); font-size: 12px; color: var(--ink-muted); letter-spacing: 0.03em; background: var(--bg); margin-top: auto; }
+    .gb-model-box { margin-top: 24px; border: 1px solid var(--line); background: #fafafa; padding: 24px 28px; }
+    .gb-model-heading { margin: 0 0 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; color: var(--ink); }
+    .gb-model-list { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; font-size: 14px; line-height: 1.7; color: var(--ink); }
+    .gb-model-note { margin: 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.8; color: var(--ink-muted); }
+
 
 
     .gb-live-note { margin: 0 0 18px; font-size: 13px; color: var(--ink-body); }
@@ -261,6 +277,12 @@
       html[data-init-page] body.page-home .main { padding-top: var(--mobile-bar-h); }
       html[data-init-page="groupbuy"] .gb-sticky-bar { display: flex; }
       html[data-init-page="groupbuy"] #page-groupbuy .page-inner { padding-bottom: 108px; }
+      .gb-guide-section { margin-top: 40px; padding-top: 36px; }
+      .gb-ref-grid { grid-template-columns: 1fr; gap: 20px; }
+      .gb-model-box { padding: 20px; }
+      .gb-ref-media--contain { aspect-ratio: auto; padding: 0; }
+      .gb-ref-media--video { aspect-ratio: 9 / 16; }
+
 
 
       .sidebar { display: none; }
@@ -453,6 +475,39 @@
             </div>
           </div>
         </div>
+        <div class="gb-guide-section">
+          <p class="page-kicker" data-i18n="gb_guide_kicker">SIZE GUIDE &amp; STYLING</p>
+          <h2 class="gb-guide-title" data-i18n="gb_guide_title">尺寸參考與模特實穿</h2>
+          <div class="gb-ref-grid">
+            <figure class="gb-ref-card">
+              <div class="gb-ref-media gb-ref-media--contain">
+                <img class="gb-ref-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-15.jpg" data-ref-caption="尺寸參考表（褲子與外套）" alt="褲子與外套尺寸參考表" loading="lazy" />
+              </div>
+              <figcaption class="gb-ref-cap" data-i18n="gb_size_chart_cap">褲子與外套尺寸參考表（點擊放大）</figcaption>
+            </figure>
+            <figure class="gb-ref-card">
+              <div class="gb-ref-media">
+                <img class="gb-ref-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-16.jpg" data-ref-caption="模特實穿對照｜左：高先生（185/70，外套 L） · 右：梓宸（172/54，外套褲子 M）" alt="高先生與梓宸實穿合照" loading="lazy" />
+              </div>
+              <figcaption class="gb-ref-cap" data-i18n="gb_model_photo_cap">模特實穿｜左：高先生（L） · 右：梓宸（M）</figcaption>
+            </figure>
+            <figure class="gb-ref-card">
+              <div class="gb-ref-media gb-ref-media--video">
+                <iframe data-iframe-src="https://www.youtube.com/embed/rmPALjSm4SY?rel=0&playsinline=1" title="穿搭展示影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+              </div>
+              <figcaption class="gb-ref-cap" data-i18n="gb_shorts_title">穿搭展示影片</figcaption>
+            </figure>
+          </div>
+          <div class="gb-model-box">
+            <p class="gb-model-heading" data-i18n="gb_model_heading">模特尺寸參考</p>
+            <ul class="gb-model-list">
+              <li data-i18n="gb_model_anson">梓宸（右邊模特）：身高 172 cm、體重 54 kg，外套與褲子均選擇 M 號</li>
+              <li data-i18n="gb_model_gao">高先生（左邊模特）：身高 185 cm、體重 70 kg，外套尺寸 L 號</li>
+            </ul>
+            <p class="gb-model-note" data-i18n="gb_model_note">※ 實穿照片僅供視覺參考，實際穿著效果將因個人身型比例而異，建議依個人穿著習慣挑選合適尺碼。若身高超出建議區間，建議先測量自身腿長或常穿褲款之褲長，再與尺寸表數據進行比對選購。</p>
+          </div>
+        </div>
+
       </div>
     </section>
     <div class="gb-sticky-bar" id="gbStickyBar" aria-label="限時團購快速下單">
@@ -611,6 +666,17 @@
           gb_remain_suffix: '%',
           gb_closed_btn: '本檔團購已截止',
           gb_sticky_btn: '立即下單 ↗',
+          gb_guide_kicker: 'SIZE GUIDE & STYLING',
+          gb_guide_title: '尺寸參考與模特實穿',
+          gb_size_chart_cap: '褲子與外套尺寸參考表（點擊放大檢視）',
+          gb_model_photo_cap: '模特實穿對照｜左：高先生（L） · 右：梓宸（M）',
+          gb_model_heading: '模特尺寸參考',
+          gb_model_anson: '梓宸（右邊模特）：身高 172 cm、體重 54 kg，外套與褲子均選擇 M 號',
+          gb_model_gao: '高先生（左邊模特）：身高 185 cm、體重 70 kg，外套尺寸 L 號',
+          gb_model_note: '※ 實穿照片僅供視覺參考，實際穿著效果將因個人身型比例而異，建議依個人穿著習慣挑選合適尺碼。若身高超出建議區間，建議先測量自身腿長或常穿褲款之褲長，再與尺寸表數據進行比對選購。',
+          gb_shorts_label: 'STYLING VIDEO',
+          gb_shorts_title: '穿搭展示影片',
+
           cd_days: '天',
           cd_hours: '時',
           cd_mins: '分',
@@ -681,6 +747,17 @@
           gb_remain_suffix: '%',
           gb_closed_btn: '本档团购已截止',
           gb_sticky_btn: '立即下单 ↗',
+          gb_guide_kicker: 'SIZE GUIDE & STYLING',
+          gb_guide_title: '尺寸参考与模特实穿',
+          gb_size_chart_cap: '裤子与外套尺寸参考表（点击放大检视）',
+          gb_model_photo_cap: '模特实穿对照｜左：高先生（L） · 右：梓宸（M）',
+          gb_model_heading: '模特尺寸参考',
+          gb_model_anson: '梓宸（右边模特）：身高 172 cm、体重 54 kg，外套与裤子均选择 M 号',
+          gb_model_gao: '高先生（左边模特）：身高 185 cm、体重 70 kg，外套尺寸 L 号',
+          gb_model_note: '※ 实穿照片仅供视觉参考，实际穿着效果将因个人身型比例而异，建议依个人穿着习惯挑选合适尺码。若身高超出建议区间，建议先测量自身腿长或常穿裤款之裤长，再与尺寸表数据进行比对选购。',
+          gb_shorts_label: 'STYLING VIDEO',
+          gb_shorts_title: '穿搭展示影片',
+
           cd_days: '天',
           cd_hours: '时',
           cd_mins: '分',
@@ -751,6 +828,17 @@
           gb_remain_suffix: '% LEFT',
           gb_closed_btn: 'GROUP BUY CLOSED',
           gb_sticky_btn: 'SHOP NOW ↗',
+          gb_guide_kicker: 'SIZE GUIDE & STYLING',
+          gb_guide_title: 'Size Guide & Model Reference',
+          gb_size_chart_cap: 'Pants & Hoodie Size Chart (Tap to Zoom)',
+          gb_model_photo_cap: 'Model Fit Comparison | Left: Mr. Gao (L) · Right: Anson (M)',
+          gb_model_heading: 'Model Sizing Reference',
+          gb_model_anson: 'Anson (Right): 172 cm / 54 kg — wearing Size M for both hoodie and pants',
+          gb_model_gao: 'Mr. Gao (Left): 185 cm / 70 kg — wearing Size L for hoodie',
+          gb_model_note: '* Fit photos are for visual reference only; actual fit varies by individual proportions. Please select your size based on your preferred silhouette. If your height exceeds the suggested range, we recommend measuring your inseam or a well-fitting pair of pants against the size chart.',
+          gb_shorts_label: 'STYLING VIDEO',
+          gb_shorts_title: 'Styling Showcase Video',
+
           cd_days: 'DAYS',
           cd_hours: 'HRS',
           cd_mins: 'MIN',
@@ -946,7 +1034,7 @@
       function initYtPlayer() {
         if (ytPlayer || !window.YT || !window.YT.Player) return;
         ytPlayer = new window.YT.Player('gbYtMount', {
-          videoId: 'O6dIDleaDnc',
+          videoId: 'bURbfZ1POFk',
           playerVars: {
             autoplay: 0,
             mute: 1,
@@ -1039,6 +1127,13 @@
             img.removeAttribute('data-src');
           }
         });
+        sec.querySelectorAll('iframe[data-iframe-src]').forEach((fr) => {
+          const src = fr.getAttribute('data-iframe-src');
+          if (src) {
+            fr.src = src;
+            fr.removeAttribute('data-iframe-src');
+          }
+        });
       }
 
       function switchPage(target, historyMode = 'push') {
@@ -1129,7 +1224,18 @@
         });
       });
 
+      const gbRefImgs = Array.from(document.querySelectorAll('.gb-ref-img'));
+      gbRefImgs.forEach((img, idx) => {
+        img.addEventListener('click', () => {
+          openLightbox(gbRefImgs.map((el) => ({
+            src: el.getAttribute('data-src') ? resolveAssetPath(el.getAttribute('data-src')) : el.src,
+            caption: el.getAttribute('data-ref-caption') || el.alt || ''
+          })), idx);
+        });
+      });
+
       document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
+
       document.getElementById('lbPrevBtn').addEventListener('click', () => { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; renderLightbox(); });
       document.getElementById('lbNextBtn').addEventListener('click', () => { lbIdx = (lbIdx + 1) % lbItems.length; renderLightbox(); });
       lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
