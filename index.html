@@ -120,6 +120,7 @@
     html[data-init-page="groupbuy"] #page-groupbuy,
     html[data-init-page="about"] #page-about,
     html[data-init-page="media"] #page-media,
+    html[data-init-page="shop"] #page-shop,
     html[data-init-page="links"] #page-links { display: block !important; }
     html[data-init-page] body.page-home .mobile-header { background: var(--bg); }
     html[data-init-page] body.page-home .mobile-giant-wordmark { display: none !important; }
@@ -240,7 +241,12 @@
     .media-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* Page 5: LINKS (No URL subtitles) */
+    .shop-empty-box { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); padding: 72px 24px; text-align: center; background: #fafafa; }
+    .shop-badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: var(--ink-muted); border: 1px solid var(--line-strong); padding: 6px 14px; margin-bottom: 22px; background: var(--bg); }
+    .shop-headline { margin: 0 0 12px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: 0.04em; color: var(--ink); }
+    .shop-desc { margin: 0 auto; max-width: 440px; font-size: 14px; line-height: 1.8; color: var(--ink-muted); }
     .links-header { margin-bottom: 36px; }
+
     .links-list { border-top: 1px solid var(--line-strong); list-style: none; margin: 0; padding: 0; }
     html[lang="zh-Hans"] .link-row-tiktok { display: none; }
     .links-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 22px 0; border-bottom: 1px solid var(--line); }
@@ -308,7 +314,7 @@
   </style>
   <script>
     (function () {
-      var valid = ['home', 'groupbuy', 'about', 'media', 'links'];
+      var valid = ['home', 'groupbuy', 'about', 'media', 'shop', 'links'];
       var hash = (window.location.hash || '').replace(/^#\/?/, '').toLowerCase();
       var page = valid.indexOf(hash) !== -1 ? hash : '';
       if (!page && window.location.protocol !== 'file:') {
@@ -331,6 +337,7 @@
         <li><button type="button" class="nav-trigger" data-target="groupbuy" data-i18n="nav_groupbuy">限時團購</button></li>
         <li><button type="button" class="nav-trigger" data-target="about" data-i18n="nav_about">關於</button></li>
         <li><button type="button" class="nav-trigger" data-target="media" data-i18n="nav_media">Podcast 與 YouTube</button></li>
+        <li><button type="button" class="nav-trigger" data-target="shop" data-i18n="nav_shop">選物店</button></li>
         <li><button type="button" class="nav-trigger" data-target="links" data-i18n="nav_links">官方連結</button></li>
       </ul>
     </nav>
@@ -365,6 +372,7 @@
       <button type="button" class="mobile-nav-btn nav-trigger" data-target="groupbuy" data-i18n="nav_groupbuy">限時團購</button>
       <button type="button" class="mobile-nav-btn nav-trigger" data-target="about" data-i18n="nav_about">關於</button>
       <button type="button" class="mobile-nav-btn nav-trigger" data-target="media" data-i18n="nav_media">Podcast 與 YouTube</button>
+      <button type="button" class="mobile-nav-btn nav-trigger" data-target="shop" data-i18n="nav_shop">選物店</button>
       <button type="button" class="mobile-nav-btn nav-trigger" data-target="links" data-i18n="nav_links">官方連結</button>
       <div class="mobile-menu-footer">
         <button type="button" class="mobile-share-btn" id="mobileShareBtn" data-i18n="share">分享</button>
@@ -404,7 +412,7 @@
       <div class="page-inner">
         <div class="gb-header">
           <p class="page-kicker" data-i18n="gb_kicker">限時團購</p>
-          <h1 class="page-title" data-i18n="gb_title">棉褲 × 棉外套套裝團購</h1>
+          <h1 class="page-title" id="gbMainTitle" data-i18n="gb_title">棉褲 × 棉外套套裝團購</h1>
           <div class="gb-tags">
             <span class="tag-mono" data-i18n="gb_tag1">灰 / 黑兩色</span>
             <span class="tag-mono" data-i18n="gb_tag2">修飾寬版剪裁</span>
@@ -565,7 +573,23 @@
       </div>
     </section>
 
+    <!-- PAGE 5: SELECT SHOP -->
+    <section class="page" id="page-shop" data-page="shop">
+      <div class="page-inner">
+        <header class="page-header">
+          <p class="page-kicker" data-i18n="shop_kicker">SELECT SHOP</p>
+          <h1 class="page-title" data-i18n="shop_title">選物店</h1>
+        </header>
+        <div class="shop-empty-box">
+          <span class="shop-badge" data-i18n="shop_badge">COMING SOON</span>
+          <h2 class="shop-headline" data-i18n="shop_headline">籌備中，敬請期待</h2>
+          <p class="shop-desc" data-i18n="shop_desc">正在為大家挑選日常好物，全新選品即將登場。</p>
+        </div>
+      </div>
+    </section>
+
     <!-- PAGE 5: LINKS (Clean Rows Without URL Subtitles) -->
+
     <section class="page" id="page-links" data-page="links">
       <div class="page-inner">
         <div class="links-header">
@@ -646,12 +670,21 @@
           page_title: 'ANSON CHIU Official Website',
           nav_home: '首頁',
           nav_groupbuy: '限時團購',
+          nav_groupbuy_closed: '限時團購－已結束－',
           nav_about: '關於',
           nav_media: 'Podcast 與 YouTube',
+          nav_shop: '選物店',
+          shop_kicker: 'SELECT SHOP',
+          shop_title: '選物店',
+          shop_badge: 'COMING SOON',
+          shop_headline: '籌備中，敬請期待',
+          shop_desc: '正在為大家挑選日常好物，全新選品即將登場。',
+
           nav_links: '官方連結',
           share: '分享',
           gb_kicker: '限時團購',
           gb_title: '棉褲 × 棉外套套裝團購',
+          gb_title_closed: '棉褲 × 棉外套套裝團購－已結束－',
           gb_tag1: '灰 / 黑兩色',
           gb_tag2: '修飾寬版剪裁',
           gb_tag3: '梓宸實拍推薦',
@@ -664,7 +697,7 @@
           gb_deadline: '結單倒數 · 12/10 23:59 截止',
           gb_remain_prefix: '剩餘 ',
           gb_remain_suffix: '%',
-          gb_closed_btn: '本檔團購已截止',
+          gb_closed_btn: '限時團購活動已結束',
           gb_sticky_btn: '立即下單 ↗',
           gb_guide_kicker: 'SIZE GUIDE & STYLING',
           gb_guide_title: '尺寸參考與模特實穿',
@@ -727,12 +760,21 @@
           page_title: 'ANSON CHIU Official Website',
           nav_home: '首页',
           nav_groupbuy: '限时团购',
+          nav_groupbuy_closed: '限时团购－已结束－',
           nav_about: '关于',
           nav_media: 'Podcast 与 YouTube',
+          nav_shop: '选物店',
+          shop_kicker: 'SELECT SHOP',
+          shop_title: '选物店',
+          shop_badge: 'COMING SOON',
+          shop_headline: '筹备中，敬请期待',
+          shop_desc: '正在为大家挑选日常好物，全新选品即将登场。',
+
           nav_links: '官方链接',
           share: '分享',
           gb_kicker: '限时团购',
           gb_title: '棉裤 × 棉外套套装团购',
+          gb_title_closed: '棉裤 × 棉外套套装团购－已结束－',
           gb_tag1: '灰 / 黑两色',
           gb_tag2: '修饰宽版剪裁',
           gb_tag3: '梓宸实拍推荐',
@@ -745,7 +787,7 @@
           gb_deadline: '结单倒计时 · 12/10 23:59 截止',
           gb_remain_prefix: '剩余 ',
           gb_remain_suffix: '%',
-          gb_closed_btn: '本档团购已截止',
+          gb_closed_btn: '限时团购活动已结束',
           gb_sticky_btn: '立即下单 ↗',
           gb_guide_kicker: 'SIZE GUIDE & STYLING',
           gb_guide_title: '尺寸参考与模特实穿',
@@ -808,12 +850,21 @@
           page_title: 'ANSON CHIU Official Website',
           nav_home: 'HOME',
           nav_groupbuy: 'GROUP BUY',
+          nav_groupbuy_closed: 'GROUP BUY — ENDED —',
           nav_about: 'ABOUT',
           nav_media: 'PODCAST & YOUTUBE',
+          nav_shop: 'SELECT SHOP',
+          shop_kicker: 'SELECT SHOP',
+          shop_title: 'SELECT SHOP',
+          shop_badge: 'COMING SOON',
+          shop_headline: 'Coming Soon — Stay Tuned',
+          shop_desc: 'Curating everyday essentials — new selections launching soon.',
+
           nav_links: 'LINKS',
           share: 'SHARE',
           gb_kicker: 'LIMITED GROUP BUY',
           gb_title: 'SWEATPANTS × HOODIE SET GROUP BUY',
+          gb_title_closed: 'SWEATPANTS × HOODIE SET GROUP BUY — ENDED —',
           gb_tag1: 'Grey / Black',
           gb_tag2: 'Relaxed Wide-Fit Cut',
           gb_tag3: "Anson's Pick",
@@ -826,7 +877,7 @@
           gb_deadline: 'CLOSES DEC 10 · 23:59 (UTC+8)',
           gb_remain_prefix: '',
           gb_remain_suffix: '% LEFT',
-          gb_closed_btn: 'GROUP BUY CLOSED',
+          gb_closed_btn: 'GROUP BUY ENDED',
           gb_sticky_btn: 'SHOP NOW ↗',
           gb_guide_kicker: 'SIZE GUIDE & STYLING',
           gb_guide_title: 'Size Guide & Model Reference',
@@ -1101,7 +1152,7 @@
 
       mobileMenuToggle.addEventListener('click', () => setMobileMenu(!mobileAccordion.classList.contains('is-open')));
 
-      const validPages = ['home', 'groupbuy', 'about', 'media', 'links'];
+      const validPages = ['home', 'groupbuy', 'about', 'media', 'shop', 'links'];
 
       function getPageFromUrl() {
         const hash = window.location.hash.replace(/^#\/?/, '').toLowerCase();
@@ -1267,6 +1318,8 @@
       const gbStickyStatusEl = document.getElementById('gbStickyStatus');
       const gbStickyTimeEl = document.getElementById('gbStickyTime');
       const gbStickyBtnEl = document.getElementById('gbStickyBtn');
+      const gbNavTriggerEls = Array.from(document.querySelectorAll('.nav-trigger[data-target="groupbuy"]'));
+      const gbMainTitleEl = document.getElementById('gbMainTitle');
 
       let serverTimeBaseMs = null;
       let perfTimeBaseMs = 0;
@@ -1300,7 +1353,8 @@
         if (!gbCdDaysEl || !gbProgressFillEl) return;
         const now = getAuthoritativeNow();
         const total = Math.max(1, GB_END_MS - GB_START_MS);
-        const remaining = Math.max(0, GB_END_MS - now);
+        const forceClosed = new URLSearchParams(window.location.search).get('preview') === 'closed';
+        const remaining = forceClosed ? 0 : Math.max(0, GB_END_MS - now);
 
         const totalSec = Math.floor(remaining / 1000);
         const days = Math.floor(totalSec / 86400);
@@ -1332,6 +1386,8 @@
         }
 
         if (remaining <= 0) {
+          gbNavTriggerEls.forEach((el) => { el.textContent = t('nav_groupbuy_closed'); });
+          if (gbMainTitleEl) gbMainTitleEl.textContent = t('gb_title_closed');
           if (gbStatusLabelEl) { gbStatusLabelEl.textContent = t('gb_status_closed'); gbStatusLabelEl.classList.add('is-closed'); }
           if (gbStickyStatusEl) { gbStickyStatusEl.textContent = t('gb_status_closed'); gbStickyStatusEl.classList.add('is-closed'); }
           if (gbOrderBtnEl) {
@@ -1345,6 +1401,8 @@
             gbStickyBtnEl.removeAttribute('href');
           }
         } else {
+          gbNavTriggerEls.forEach((el) => { el.textContent = t('nav_groupbuy'); });
+          if (gbMainTitleEl) gbMainTitleEl.textContent = t('gb_title');
           if (gbStatusLabelEl) { gbStatusLabelEl.textContent = t('gb_status_live'); gbStatusLabelEl.classList.remove('is-closed'); }
           if (gbStickyStatusEl) { gbStickyStatusEl.textContent = t('gb_status_live'); gbStickyStatusEl.classList.remove('is-closed'); }
           if (gbOrderBtnEl) {
