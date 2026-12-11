@@ -194,9 +194,9 @@
     .gb-cd-unit { display: block; margin-top: 5px; font-size: 11px; letter-spacing: 0.08em; color: var(--ink-muted); }
     .gb-progress-wrap { margin: 0 0 20px; }
     .gb-progress-meta { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-    .gb-progress-pct { color: var(--ink); font-weight: 500; letter-spacing: 0.04em; white-space: nowrap; }
+    .gb-progress-pct { color: #EA580C; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap; }
     .gb-progress-track { width: 100%; height: 2px; background: #e5e5e5; overflow: hidden; }
-    .gb-progress-fill { height: 100%; width: 100%; background: var(--ink); transition: width 0.5s ease; }
+    .gb-progress-fill { height: 100%; width: 100%; background: #EA580C; transition: width 0.5s ease; }
     .btn-mono--disabled { opacity: 0.42; pointer-events: none; cursor: not-allowed; }
     #gbStatusLabel { color: #C81E1E; font-size: 16px; font-weight: 700; letter-spacing: 0.12em; margin-bottom: 10px; }
     #gbStatusLabel.is-closed { color: var(--ink-muted); }
@@ -210,6 +210,22 @@
     .gb-sticky-label.is-closed { color: var(--ink-muted); }
     .gb-sticky-time { font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.2; }
     .gb-sticky-btn { flex-shrink: 0; padding: 11px 18px; font-size: 12px; letter-spacing: 0.08em; white-space: nowrap; }
+    .gb-encore-banner { margin: 0 0 36px; position: relative; border: 1px solid var(--line); background: #f7f4ef; overflow: hidden; }
+    .gb-encore-track { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; }
+    .gb-encore-slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.65s ease; cursor: zoom-in; }
+    .gb-encore-slide.is-active { opacity: 1; pointer-events: auto; z-index: 1; }
+    .gb-encore-slide img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .gb-encore-nav { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 36px; height: 36px; border: 1px solid rgba(17, 17, 17, 0.16); background: rgba(255, 255, 255, 0.86); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); color: var(--ink); font-size: 18px; line-height: 1; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.2s ease, border-color 0.2s ease; }
+    .gb-encore-nav:hover { background: #ffffff; border-color: var(--ink); }
+    .gb-encore-nav--prev { left: 14px; }
+    .gb-encore-nav--next { right: 14px; }
+    .gb-encore-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-top: 1px solid var(--line); background: var(--bg); }
+    .gb-encore-cap { font-size: 12px; color: var(--ink-muted); letter-spacing: 0.04em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gb-encore-dots { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .gb-encore-dot { width: 22px; height: 3px; border: 0; padding: 0; background: #d4d4d4; cursor: pointer; transition: background 0.25s ease, width 0.25s ease; }
+    .gb-encore-dot.is-active { width: 34px; background: var(--ink); }
+    .gb-encore-note { margin: 0 0 18px; font-size: 13px; line-height: 1.75; color: var(--ink); padding: 12px 14px; border-left: 2px solid #C81E1E; background: #fafafa; }
+
     .gb-guide-section { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--line-strong); }
     .gb-guide-title { margin: 0 0 24px; font-size: clamp(20px, 2.2vw, 26px); font-weight: 600; letter-spacing: -0.015em; color: var(--ink); }
     .gb-ref-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: stretch; }
@@ -241,6 +257,7 @@
     .media-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* Page 5: LINKS (No URL subtitles) */
+    #page-shop .page-header { margin-bottom: 36px; }
     .shop-empty-box { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); padding: 72px 24px; text-align: center; background: #fafafa; }
     .shop-badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: var(--ink-muted); border: 1px solid var(--line-strong); padding: 6px 14px; margin-bottom: 22px; background: var(--bg); }
     .shop-headline { margin: 0 0 12px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: 0.04em; color: var(--ink); }
@@ -283,6 +300,10 @@
       html[data-init-page] body.page-home .main { padding-top: var(--mobile-bar-h); }
       html[data-init-page="groupbuy"] .gb-sticky-bar { display: flex; }
       html[data-init-page="groupbuy"] #page-groupbuy .page-inner { padding-bottom: 108px; }
+      .gb-encore-banner { margin-bottom: 24px; }
+      .gb-encore-nav { width: 30px; height: 30px; font-size: 15px; }
+      .gb-encore-nav--prev { left: 8px; }
+      .gb-encore-nav--next { right: 8px; }
       .gb-guide-section { margin-top: 40px; padding-top: 36px; }
       .gb-ref-grid { grid-template-columns: 1fr; gap: 20px; }
       .gb-model-box { padding: 20px; }
@@ -412,13 +433,33 @@
       <div class="page-inner">
         <div class="gb-header">
           <p class="page-kicker" data-i18n="gb_kicker">限時團購</p>
-          <h1 class="page-title" id="gbMainTitle" data-i18n="gb_title">棉褲 × 棉外套套裝團購</h1>
+          <h1 class="page-title" id="gbMainTitle" data-i18n="gb_title">棉褲 × 棉外套套裝團購 — 好評再加開！！</h1>
           <div class="gb-tags">
             <span class="tag-mono" data-i18n="gb_tag1">灰 / 黑兩色</span>
             <span class="tag-mono" data-i18n="gb_tag2">修飾寬版剪裁</span>
             <span class="tag-mono" data-i18n="gb_tag3">梓宸實拍推薦</span>
           </div>
         </div>
+        <div class="gb-encore-banner" id="gbEncoreBanner" aria-label="好評再加開與抽獎活動輪播">
+          <div class="gb-encore-track">
+            <div class="gb-encore-slide is-active" data-encore-idx="0" data-encore-caption="好評再加開｜優惠延長至 12/14 23:59，錯過不再開">
+              <img class="gb-encore-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/extend-01.jpeg" alt="棉外套與棉褲團購好評再加開，優惠延長至 12/14 23:59" loading="lazy" />
+            </div>
+            <div class="gb-encore-slide" data-encore-idx="1" data-encore-caption="加碼抽獎｜單筆滿 $500 送抽獎券，抽 iPad mini 256GB 等好禮">
+              <img class="gb-encore-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/extend-02.jpeg" alt="官方抽獎活動，單筆滿 500 元即送抽獎券抽 iPad mini 256GB" loading="lazy" />
+            </div>
+            <button type="button" class="gb-encore-nav gb-encore-nav--prev" id="gbEncorePrev" aria-label="上一張橫幅">‹</button>
+            <button type="button" class="gb-encore-nav gb-encore-nav--next" id="gbEncoreNext" aria-label="下一張橫幅">›</button>
+          </div>
+          <div class="gb-encore-bar">
+            <span class="gb-encore-cap" id="gbEncoreCap" data-i18n="gb_encore_cap1">好評再加開｜優惠延長至 12/14 23:59，點擊可放大檢視</span>
+            <div class="gb-encore-dots" role="tablist" aria-label="切換活動橫幅">
+              <button type="button" class="gb-encore-dot is-active" data-encore-dot="0" aria-label="檢視好評再加開橫幅"></button>
+              <button type="button" class="gb-encore-dot" data-encore-dot="1" aria-label="檢視抽獎活動橫幅"></button>
+            </div>
+          </div>
+        </div>
+
         <div class="gb-grid">
           <div class="gb-stage-wrap">
             <div class="gb-stage" id="gbStage">
@@ -461,7 +502,7 @@
               </div>
             </div>
             <div class="gb-buy-box">
-              <p class="gb-section-label" id="gbStatusLabel" data-i18n="gb_status_live">限時團購中</p>
+              <p class="gb-section-label" id="gbStatusLabel" data-i18n="gb_status_live">最後把握！！！錯過不再！！</p>
               <div class="gb-countdown-grid" id="gbCountdown" aria-live="polite">
                 <div class="gb-cd-cell"><span class="gb-cd-num" id="gbCdDays">--</span><span class="gb-cd-unit" data-i18n="cd_days">天</span></div>
                 <div class="gb-cd-cell"><span class="gb-cd-num" id="gbCdHours">--</span><span class="gb-cd-unit" data-i18n="cd_hours">時</span></div>
@@ -478,6 +519,7 @@
                 </div>
               </div>
               <div id="gbLiveWrap">
+                <p class="gb-encore-note" id="gbEncoreNote" data-i18n="gb_encore_note">因好評不斷特別加開最後延長至 12/14 23:59，錯過不再開；單筆滿 $500 還可抽 iPad mini 256GB 等好禮。</p>
                 <a class="btn-mono btn-mono--solid gb-cta-sheen" id="gbOrderBtn" href="https://wantitall.bvshop.tw/one/ansonann_" target="_blank" rel="noopener noreferrer" data-i18n="gb_live_btn">前往官方團購頁下單 ↗</a>
               </div>
             </div>
@@ -520,7 +562,7 @@
     </section>
     <div class="gb-sticky-bar" id="gbStickyBar" aria-label="限時團購快速下單">
       <div class="gb-sticky-info">
-        <span class="gb-sticky-label" id="gbStickyStatus" data-i18n="gb_status_live">限時團購中</span>
+        <span class="gb-sticky-label" id="gbStickyStatus" data-i18n="gb_status_live">最後把握！！！錯過不再！！</span>
         <span class="gb-sticky-time" id="gbStickyTime">--天 --:--:--</span>
       </div>
       <a class="btn-mono btn-mono--solid gb-cta-sheen gb-sticky-btn" id="gbStickyBtn" href="https://wantitall.bvshop.tw/one/ansonann_" target="_blank" rel="noopener noreferrer" data-i18n="gb_sticky_btn">立即下單 ↗</a>
@@ -669,7 +711,7 @@
         'zh-Hant': {
           page_title: 'ANSON CHIU Official Website',
           nav_home: '首頁',
-          nav_groupbuy: '限時團購',
+          nav_groupbuy: '限時團購 · 好評加開',
           nav_groupbuy_closed: '限時團購－已結束－',
           nav_about: '關於',
           nav_media: 'Podcast 與 YouTube',
@@ -682,8 +724,8 @@
 
           nav_links: '官方連結',
           share: '分享',
-          gb_kicker: '限時團購',
-          gb_title: '棉褲 × 棉外套套裝團購',
+          gb_kicker: '限時團購 · 好評再加開',
+          gb_title: '棉褲 × 棉外套套裝團購 — 好評再加開！！',
           gb_title_closed: '棉褲 × 棉外套套裝團購－已結束－',
           gb_tag1: '灰 / 黑兩色',
           gb_tag2: '修飾寬版剪裁',
@@ -692,13 +734,16 @@
           gb_play: '播放',
           gb_video_short: '影片介紹',
           gb_status_wait: '開賣倒數 · 12/6 00:00 準時開賣',
-          gb_status_live: '限時團購中',
+          gb_status_live: '最後把握！！！錯過不再！！',
           gb_status_closed: '本檔團購已結單',
-          gb_deadline: '結單倒數 · 12/10 23:59 截止',
+          gb_deadline: '加開結單倒數 · 12/14 23:59 截止（錯過不再開）',
           gb_remain_prefix: '剩餘 ',
           gb_remain_suffix: '%',
           gb_closed_btn: '限時團購活動已結束',
-          gb_sticky_btn: '立即下單 ↗',
+          gb_sticky_btn: '把握最後下單 ↗',
+          gb_encore_note: '因好評不斷特別加開最後延長至 12/14 23:59，錯過不再開；單筆滿 $500 還可抽 iPad mini 256GB 等好禮。',
+          gb_encore_cap1: '好評再加開｜優惠延長至 12/14 23:59，點擊可放大檢視',
+          gb_encore_cap2: '加碼抽獎｜單筆滿 $500 抽 iPad mini 256GB 等好禮，點擊放大',
           gb_guide_kicker: 'SIZE GUIDE & STYLING',
           gb_guide_title: '尺寸參考與模特實穿',
           gb_size_chart_cap: '褲子與外套尺寸參考表（點擊放大檢視）',
@@ -717,7 +762,7 @@
           gb_disabled_btn: '12/6 00:00 準時開放下單',
           gb_hint_wait: '官方團購頁：ansonann.pse.is/cottonshop（時間到自動解鎖）',
           gb_live_note: '團購現正開放下單中，點擊下方按鈕前往官方團購頁。',
-          gb_live_btn: '前往官方團購頁下單 ↗',
+          gb_live_btn: '把握加開優惠立即下單 ↗',
           gb_hint_live: '官方團購頁：ansonann.pse.is/cottonshop',
           gb_captions: [
             '團購影片介紹',
@@ -759,7 +804,7 @@
         'zh-Hans': {
           page_title: 'ANSON CHIU Official Website',
           nav_home: '首页',
-          nav_groupbuy: '限时团购',
+          nav_groupbuy: '限时团购 · 好评加开',
           nav_groupbuy_closed: '限时团购－已结束－',
           nav_about: '关于',
           nav_media: 'Podcast 与 YouTube',
@@ -772,8 +817,8 @@
 
           nav_links: '官方链接',
           share: '分享',
-          gb_kicker: '限时团购',
-          gb_title: '棉裤 × 棉外套套装团购',
+          gb_kicker: '限时团购 · 好评再加开',
+          gb_title: '棉裤 × 棉外套套装团购 — 好评再加开！！',
           gb_title_closed: '棉裤 × 棉外套套装团购－已结束－',
           gb_tag1: '灰 / 黑两色',
           gb_tag2: '修饰宽版剪裁',
@@ -782,13 +827,16 @@
           gb_play: '播放',
           gb_video_short: '视频介绍',
           gb_status_wait: '开卖倒计时 · 12/6 00:00 准时开卖',
-          gb_status_live: '限时团购中',
+          gb_status_live: '最后把握！！！错过不再！！',
           gb_status_closed: '本档团购已结单',
-          gb_deadline: '结单倒计时 · 12/10 23:59 截止',
+          gb_deadline: '加开结单倒计时 · 12/14 23:59 截止（错过不再开）',
           gb_remain_prefix: '剩余 ',
           gb_remain_suffix: '%',
           gb_closed_btn: '限时团购活动已结束',
-          gb_sticky_btn: '立即下单 ↗',
+          gb_sticky_btn: '把握最后下单 ↗',
+          gb_encore_note: '因好评不断特别加开最后延长至 12/14 23:59，错过不再开；单笔满 $500 还可抽 iPad mini 256GB 等好礼。',
+          gb_encore_cap1: '好评再加开｜优惠延长至 12/14 23:59，点击可放大检视',
+          gb_encore_cap2: '加码抽奖｜单笔满 $500 抽 iPad mini 256GB 等好礼，点击放大',
           gb_guide_kicker: 'SIZE GUIDE & STYLING',
           gb_guide_title: '尺寸参考与模特实穿',
           gb_size_chart_cap: '裤子与外套尺寸参考表（点击放大检视）',
@@ -807,7 +855,7 @@
           gb_disabled_btn: '12/6 00:00 准时开放下单',
           gb_hint_wait: '官方团购页：ansonann.pse.is/cottonshop（时间到自动解锁）',
           gb_live_note: '团购现正开放下单中，点击下方按钮前往官方团购页。',
-          gb_live_btn: '前往官方团购页下单 ↗',
+          gb_live_btn: '把握加开优惠立即下单 ↗',
           gb_hint_live: '官方团购页：ansonann.pse.is/cottonshop',
           gb_captions: [
             '团购视频介绍',
@@ -849,7 +897,7 @@
         'en': {
           page_title: 'ANSON CHIU Official Website',
           nav_home: 'HOME',
-          nav_groupbuy: 'GROUP BUY',
+          nav_groupbuy: 'GROUP BUY · ENCORE',
           nav_groupbuy_closed: 'GROUP BUY — ENDED —',
           nav_about: 'ABOUT',
           nav_media: 'PODCAST & YOUTUBE',
@@ -862,8 +910,8 @@
 
           nav_links: 'LINKS',
           share: 'SHARE',
-          gb_kicker: 'LIMITED GROUP BUY',
-          gb_title: 'SWEATPANTS × HOODIE SET GROUP BUY',
+          gb_kicker: 'LIMITED GROUP BUY · FINAL ENCORE',
+          gb_title: 'SWEATPANTS × HOODIE SET — FINAL ENCORE!!',
           gb_title_closed: 'SWEATPANTS × HOODIE SET GROUP BUY — ENDED —',
           gb_tag1: 'Grey / Black',
           gb_tag2: 'Relaxed Wide-Fit Cut',
@@ -872,13 +920,16 @@
           gb_play: 'PLAY',
           gb_video_short: 'VIDEO',
           gb_status_wait: 'OPENING COUNTDOWN · DEC 6 00:00 (UTC+8)',
-          gb_status_live: 'LIMITED GROUP BUY LIVE',
+          gb_status_live: "LAST CHANCE!!! DON'T MISS OUT!!",
           gb_status_closed: 'GROUP BUY CLOSED',
-          gb_deadline: 'CLOSES DEC 10 · 23:59 (UTC+8)',
+          gb_deadline: 'FINAL EXTENSION · CLOSES DEC 14 23:59 (UTC+8)',
           gb_remain_prefix: '',
           gb_remain_suffix: '% LEFT',
           gb_closed_btn: 'GROUP BUY ENDED',
-          gb_sticky_btn: 'SHOP NOW ↗',
+          gb_sticky_btn: 'LAST CHANCE ↗',
+          gb_encore_note: 'Extended by popular demand through Dec 14, 23:59 — final run, no restocks. Orders over NT$500 enter to win an iPad mini 256GB & more.',
+          gb_encore_cap1: 'Encore Extension | Extended through Dec 14, 23:59 (Tap to Zoom)',
+          gb_encore_cap2: 'Official Giveaway | Orders NT$500+ enter for iPad mini 256GB (Tap to Zoom)',
           gb_guide_kicker: 'SIZE GUIDE & STYLING',
           gb_guide_title: 'Size Guide & Model Reference',
           gb_size_chart_cap: 'Pants & Hoodie Size Chart (Tap to Zoom)',
@@ -897,7 +948,7 @@
           gb_disabled_btn: 'OPENS DEC 6 AT 00:00',
           gb_hint_wait: 'Official Shop: ansonann.pse.is/cottonshop (Auto-unlocks at launch)',
           gb_live_note: 'Group buy is now live. Tap below to visit the official order page.',
-          gb_live_btn: 'SHOP NOW ↗',
+          gb_live_btn: 'SHOP FINAL ENCORE NOW ↗',
           gb_hint_live: 'Official Shop: ansonann.pse.is/cottonshop',
           gb_captions: [
             'Group Buy Video Intro',
@@ -989,7 +1040,7 @@
       }
 
       document.querySelectorAll('.lang-btn').forEach((btn) => {
-        btn.addEventListener('click', () => { applyLanguage(btn.getAttribute('data-lang'), true); if (typeof updateGroupBuyCountdown === 'function') updateGroupBuyCountdown(); });
+        btn.addEventListener('click', () => { applyLanguage(btn.getAttribute('data-lang'), true); if (typeof updateGroupBuyCountdown === 'function') updateGroupBuyCountdown(); if (typeof renderEncoreBanner === 'function') renderEncoreBanner(gbEncoreIdx); });
       });
 
       const toastEl = document.getElementById('toast');
@@ -1275,7 +1326,74 @@
         });
       });
 
+      // Encore 2-Banner Carousel (extend-01 & extend-02)
+      const gbEncoreSlides = Array.from(document.querySelectorAll('.gb-encore-slide'));
+      const gbEncoreDots = Array.from(document.querySelectorAll('.gb-encore-dot'));
+      const gbEncoreCapEl = document.getElementById('gbEncoreCap');
+      const gbEncoreBannerEl = document.getElementById('gbEncoreBanner');
+      let gbEncoreIdx = 0;
+      let gbEncoreTimer = null;
+
+      function renderEncoreBanner(nextIdx) {
+        if (!gbEncoreSlides.length) return;
+        gbEncoreIdx = (nextIdx + gbEncoreSlides.length) % gbEncoreSlides.length;
+        gbEncoreSlides.forEach((s, i) => s.classList.toggle('is-active', i === gbEncoreIdx));
+        gbEncoreDots.forEach((d, i) => d.classList.toggle('is-active', i === gbEncoreIdx));
+        if (gbEncoreCapEl) {
+          gbEncoreCapEl.textContent = t(gbEncoreIdx === 0 ? 'gb_encore_cap1' : 'gb_encore_cap2');
+        }
+      }
+
+      function stopEncoreAutoPlay() {
+        if (gbEncoreTimer) { clearInterval(gbEncoreTimer); gbEncoreTimer = null; }
+      }
+
+      function startEncoreAutoPlay() {
+        stopEncoreAutoPlay();
+        gbEncoreTimer = setInterval(() => {
+          if (activePageId === 'groupbuy' && !document.hidden) {
+            renderEncoreBanner(gbEncoreIdx + 1);
+          }
+        }, 4500);
+      }
+
+      const gbEncorePrevBtn = document.getElementById('gbEncorePrev');
+      const gbEncoreNextBtn = document.getElementById('gbEncoreNext');
+      if (gbEncorePrevBtn) gbEncorePrevBtn.addEventListener('click', () => { renderEncoreBanner(gbEncoreIdx - 1); startEncoreAutoPlay(); });
+      if (gbEncoreNextBtn) gbEncoreNextBtn.addEventListener('click', () => { renderEncoreBanner(gbEncoreIdx + 1); startEncoreAutoPlay(); });
+      gbEncoreDots.forEach((dot) => {
+        dot.addEventListener('click', () => {
+          renderEncoreBanner(Number(dot.getAttribute('data-encore-dot')) || 0);
+          startEncoreAutoPlay();
+        });
+      });
+
+      if (gbEncoreBannerEl) {
+        let encoreTouchX = 0;
+        gbEncoreBannerEl.addEventListener('touchstart', (e) => { encoreTouchX = e.changedTouches[0].clientX; }, { passive: true });
+        gbEncoreBannerEl.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - encoreTouchX;
+          if (Math.abs(dx) > 40) {
+            renderEncoreBanner(gbEncoreIdx + (dx < 0 ? 1 : -1));
+            startEncoreAutoPlay();
+          }
+        }, { passive: true });
+      }
+
+      const gbEncoreImgs = Array.from(document.querySelectorAll('.gb-encore-img'));
+      gbEncoreSlides.forEach((slide, idx) => {
+        slide.addEventListener('click', () => {
+          openLightbox(gbEncoreImgs.map((el, i) => ({
+            src: el.getAttribute('data-src') ? resolveAssetPath(el.getAttribute('data-src')) : el.src,
+            caption: gbEncoreSlides[i].getAttribute('data-encore-caption') || el.alt || ''
+          })), idx);
+        });
+      });
+
+      startEncoreAutoPlay();
+
       const gbRefImgs = Array.from(document.querySelectorAll('.gb-ref-img'));
+
       gbRefImgs.forEach((img, idx) => {
         img.addEventListener('click', () => {
           openLightbox(gbRefImgs.map((el) => ({
@@ -1305,8 +1423,8 @@
       }
 
       // Group Buy Countdown & Minimalist Black-Line Progress Bar (Synced to Server UTC+8)
-      const GB_START_MS = new Date('2026-12-06T00:00:00+08:00').getTime();
-      const GB_END_MS = new Date('2026-12-10T23:59:59+08:00').getTime();
+      const GB_START_MS = new Date('2026-12-05T00:00:00+08:00').getTime();
+      const GB_END_MS = new Date('2026-12-14T23:59:59+08:00').getTime();
       const gbCdDaysEl = document.getElementById('gbCdDays');
       const gbCdHoursEl = document.getElementById('gbCdHours');
       const gbCdMinsEl = document.getElementById('gbCdMins');
@@ -1320,6 +1438,7 @@
       const gbStickyBtnEl = document.getElementById('gbStickyBtn');
       const gbNavTriggerEls = Array.from(document.querySelectorAll('.nav-trigger[data-target="groupbuy"]'));
       const gbMainTitleEl = document.getElementById('gbMainTitle');
+      const gbEncoreNoteEl = document.getElementById('gbEncoreNote');
 
       let serverTimeBaseMs = null;
       let perfTimeBaseMs = 0;
@@ -1388,6 +1507,7 @@
         if (remaining <= 0) {
           gbNavTriggerEls.forEach((el) => { el.textContent = t('nav_groupbuy_closed'); });
           if (gbMainTitleEl) gbMainTitleEl.textContent = t('gb_title_closed');
+          if (gbEncoreNoteEl) gbEncoreNoteEl.style.display = 'none';
           if (gbStatusLabelEl) { gbStatusLabelEl.textContent = t('gb_status_closed'); gbStatusLabelEl.classList.add('is-closed'); }
           if (gbStickyStatusEl) { gbStickyStatusEl.textContent = t('gb_status_closed'); gbStickyStatusEl.classList.add('is-closed'); }
           if (gbOrderBtnEl) {
@@ -1403,6 +1523,7 @@
         } else {
           gbNavTriggerEls.forEach((el) => { el.textContent = t('nav_groupbuy'); });
           if (gbMainTitleEl) gbMainTitleEl.textContent = t('gb_title');
+          if (gbEncoreNoteEl) gbEncoreNoteEl.style.display = '';
           if (gbStatusLabelEl) { gbStatusLabelEl.textContent = t('gb_status_live'); gbStatusLabelEl.classList.remove('is-closed'); }
           if (gbStickyStatusEl) { gbStickyStatusEl.textContent = t('gb_status_live'); gbStickyStatusEl.classList.remove('is-closed'); }
           if (gbOrderBtnEl) {
