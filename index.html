@@ -257,7 +257,7 @@
     .media-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
     /* Page 5: LINKS (No URL subtitles) */
-    #page-shop .page-header { margin-bottom: 36px; }
+    #page-shop .page-header, #page-groupbuy .page-header { margin-bottom: 36px; }
     .shop-empty-box { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line); padding: 72px 24px; text-align: center; background: #fafafa; }
     .shop-badge { display: inline-block; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; color: var(--ink-muted); border: 1px solid var(--line-strong); padding: 6px 14px; margin-bottom: 22px; background: var(--bg); }
     .shop-headline { margin: 0 0 12px; font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; letter-spacing: 0.04em; color: var(--ink); }
@@ -355,7 +355,6 @@
     <nav>
       <ul class="sidebar-nav">
         <li><button type="button" class="nav-trigger is-active" data-target="home" data-i18n="nav_home">首頁</button></li>
-        <li><button type="button" class="nav-trigger" data-target="groupbuy" data-i18n="nav_groupbuy">限時團購</button></li>
         <li><button type="button" class="nav-trigger" data-target="about" data-i18n="nav_about">關於</button></li>
         <li><button type="button" class="nav-trigger" data-target="media" data-i18n="nav_media">Podcast 與 YouTube</button></li>
         <li><button type="button" class="nav-trigger" data-target="shop" data-i18n="nav_shop">選物店</button></li>
@@ -390,7 +389,6 @@
     <nav class="mobile-accordion" id="mobileAccordion" aria-label="行動版導覽選單">
     <div class="mobile-accordion-inner">
       <button type="button" class="mobile-nav-btn nav-trigger is-active" data-target="home" data-i18n="nav_home">首頁</button>
-      <button type="button" class="mobile-nav-btn nav-trigger" data-target="groupbuy" data-i18n="nav_groupbuy">限時團購</button>
       <button type="button" class="mobile-nav-btn nav-trigger" data-target="about" data-i18n="nav_about">關於</button>
       <button type="button" class="mobile-nav-btn nav-trigger" data-target="media" data-i18n="nav_media">Podcast 與 YouTube</button>
       <button type="button" class="mobile-nav-btn nav-trigger" data-target="shop" data-i18n="nav_shop">選物店</button>
@@ -428,147 +426,23 @@
       </div>
     </section>
 
-    <!-- PAGE 2: 限時團購 -->
+    <!-- PAGE 2: 限時團購（已結束，隱藏於選單但保留網址直達） -->
     <section class="page" id="page-groupbuy" data-page="groupbuy">
       <div class="page-inner">
-        <div class="gb-header">
-          <p class="page-kicker" data-i18n="gb_kicker">限時團購</p>
-          <h1 class="page-title" id="gbMainTitle" data-i18n="gb_title">棉褲 × 棉外套套裝團購 — 好評再加開！！</h1>
-          <div class="gb-tags">
-            <span class="tag-mono" data-i18n="gb_tag1">灰 / 黑兩色</span>
-            <span class="tag-mono" data-i18n="gb_tag2">修飾寬版剪裁</span>
-            <span class="tag-mono" data-i18n="gb_tag3">梓宸實拍推薦</span>
-          </div>
+        <header class="page-header">
+          <p class="page-kicker" data-i18n="gb_ended_kicker">LIMITED GROUP BUY</p>
+          <h1 class="page-title" data-i18n="gb_ended_title">限時團購</h1>
+        </header>
+        <div class="shop-empty-box">
+          <span class="shop-badge" data-i18n="gb_ended_badge">CLOSED</span>
+          <h2 class="shop-headline" data-i18n="gb_ended_headline">本次團購已結束</h2>
+          <p class="shop-desc" data-i18n="gb_ended_desc">感謝大家這段期間的支持與參與，敬請期待下次活動與新品開團。</p>
         </div>
-        <div class="gb-encore-banner" id="gbEncoreBanner" aria-label="好評再加開與抽獎活動輪播">
-          <div class="gb-encore-track">
-            <div class="gb-encore-slide is-active" data-encore-idx="0" data-encore-caption="好評再加開｜優惠延長至 12/14 23:59，錯過不再開">
-              <img class="gb-encore-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/extend-01.jpeg" alt="棉外套與棉褲團購好評再加開，優惠延長至 12/14 23:59" loading="lazy" />
-            </div>
-            <div class="gb-encore-slide" data-encore-idx="1" data-encore-caption="加碼抽獎｜單筆滿 $500 送抽獎券，抽 iPad mini 256GB 等好禮">
-              <img class="gb-encore-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/extend-02.jpeg" alt="官方抽獎活動，單筆滿 500 元即送抽獎券抽 iPad mini 256GB" loading="lazy" />
-            </div>
-            <button type="button" class="gb-encore-nav gb-encore-nav--prev" id="gbEncorePrev" aria-label="上一張橫幅">‹</button>
-            <button type="button" class="gb-encore-nav gb-encore-nav--next" id="gbEncoreNext" aria-label="下一張橫幅">›</button>
-          </div>
-          <div class="gb-encore-bar">
-            <span class="gb-encore-cap" id="gbEncoreCap" data-i18n="gb_encore_cap1">好評再加開｜優惠延長至 12/14 23:59，點擊可放大檢視</span>
-            <div class="gb-encore-dots" role="tablist" aria-label="切換活動橫幅">
-              <button type="button" class="gb-encore-dot is-active" data-encore-dot="0" aria-label="檢視好評再加開橫幅"></button>
-              <button type="button" class="gb-encore-dot" data-encore-dot="1" aria-label="檢視抽獎活動橫幅"></button>
-            </div>
-          </div>
-        </div>
-
-        <div class="gb-grid">
-          <div class="gb-stage-wrap">
-            <div class="gb-stage" id="gbStage">
-              <div class="gb-slide is-active" id="gbVideoSlide" data-type="video" data-caption="團購影片介紹">
-                <div class="gb-yt-mount" id="gbYtMount"></div>
-              </div>
-                            <div class="gb-slide" data-type="image" data-caption="實拍 01｜黑拉鍊外套 × 寬版棉褲套裝"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-01.jpg" alt="黑棉外套＋棉褲套裝實拍" loading="lazy" /></div>
-              <div class="gb-slide" data-type="image" data-caption="實拍 02｜黑外套 × 灰棉褲混搭"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-02.jpg" alt="黑外套配灰寬版棉褲實拍" loading="lazy" /></div>
-              <div class="gb-slide" data-type="image" data-caption="實拍 03｜灰連帽外套 × 黑寬褲"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-03.jpg" alt="灰拉鍊外套配黑寬褲實拍" loading="lazy" /></div>
-              <div class="gb-slide" data-type="image" data-caption="實拍 04｜重磅棉褲修飾腿型垂墜感"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-04.jpg" alt="灰寬版棉褲垂墜版型近拍" loading="lazy" /></div>
-              <div class="gb-slide" data-type="image" data-caption="實拍 05｜灰連帽外套 × 黑寬版棉褲"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-05.jpg" alt="灰連帽拉鍊外套戴帽實拍" loading="lazy" /></div>
-              <div class="gb-slide" data-type="image" data-caption="實拍 06｜灰外套寬鬆版型街拍全身"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-06.jpg" alt="灰連帽外套配黑寬褲街拍全身" loading="lazy" /></div>
-              <div class="gb-slide" data-type="image" data-caption="實拍 07｜灰連帽拉鍊外套正面細節"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-07.jpg" alt="灰連帽外套正面版型實拍" loading="lazy" /></div>
-
-            </div>
-            <div class="gb-stage-bar">
-              <span class="gb-caption" id="gbCaption">團購影片介紹</span>
-              <div class="gb-stage-controls">
-                <button type="button" class="gb-ctrl-btn" id="gbPrevBtn" data-i18n="prev">上一張</button>
-                <button type="button" class="gb-ctrl-btn" id="gbNextBtn" data-i18n="next">下一張</button>
-              </div>
-            </div>
-          </div>
-          <div class="gb-side">
-            <div>
-              <p class="gb-section-label" data-i18n="gb_gallery_label">影片與實拍細節（點擊切換／點擊大圖放大）</p>
-              <div class="gb-thumbs" id="gbThumbs">
-                <button type="button" class="gb-thumb gb-thumb--video is-active" data-slide-index="0" aria-label="團購影片介紹">
-                  <span data-i18n="gb_play">播放</span>
-                  <span data-i18n="gb_video_short">影片介紹</span>
-                </button>
-                                <button type="button" class="gb-thumb" data-slide-index="1" aria-label="實拍 01｜黑拉鍊外套 × 寬版棉褲套裝"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-08.jpg" alt="黑棉外套＋棉褲套裝實拍" loading="lazy" /><span class="gb-thumb-num">01</span></button>
-                <button type="button" class="gb-thumb" data-slide-index="2" aria-label="實拍 02｜黑外套 × 灰棉褲混搭"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-09.jpg" alt="黑外套配灰寬版棉褲實拍" loading="lazy" /><span class="gb-thumb-num">02</span></button>
-                <button type="button" class="gb-thumb" data-slide-index="3" aria-label="實拍 03｜灰連帽外套 × 黑寬褲"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-10.jpg" alt="灰拉鍊外套配黑寬褲實拍" loading="lazy" /><span class="gb-thumb-num">03</span></button>
-                <button type="button" class="gb-thumb" data-slide-index="4" aria-label="實拍 04｜重磅棉褲修飾腿型垂墜感"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-11.jpg" alt="灰寬版棉褲垂墜版型近拍" loading="lazy" /><span class="gb-thumb-num">04</span></button>
-                <button type="button" class="gb-thumb" data-slide-index="5" aria-label="實拍 05｜灰連帽外套 × 黑寬版棉褲"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-12.jpg" alt="灰連帽拉鍊外套戴帽實拍" loading="lazy" /><span class="gb-thumb-num">05</span></button>
-                <button type="button" class="gb-thumb" data-slide-index="6" aria-label="實拍 06｜灰外套寬鬆版型街拍全身"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-13.jpg" alt="灰連帽外套配黑寬褲街拍全身" loading="lazy" /><span class="gb-thumb-num">06</span></button>
-                <button type="button" class="gb-thumb" data-slide-index="7" aria-label="實拍 07｜灰連帽拉鍊外套正面細節"><img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-14.jpg" alt="灰連帽外套正面版型實拍" loading="lazy" /><span class="gb-thumb-num">07</span></button>
-
-              </div>
-            </div>
-            <div class="gb-buy-box">
-              <p class="gb-section-label" id="gbStatusLabel" data-i18n="gb_status_live">最後把握！！！錯過不再！！</p>
-              <div class="gb-countdown-grid" id="gbCountdown" aria-live="polite">
-                <div class="gb-cd-cell"><span class="gb-cd-num" id="gbCdDays">--</span><span class="gb-cd-unit" data-i18n="cd_days">天</span></div>
-                <div class="gb-cd-cell"><span class="gb-cd-num" id="gbCdHours">--</span><span class="gb-cd-unit" data-i18n="cd_hours">時</span></div>
-                <div class="gb-cd-cell"><span class="gb-cd-num" id="gbCdMins">--</span><span class="gb-cd-unit" data-i18n="cd_mins">分</span></div>
-                <div class="gb-cd-cell"><span class="gb-cd-num" id="gbCdSecs">--</span><span class="gb-cd-unit" data-i18n="cd_secs">秒</span></div>
-              </div>
-              <div class="gb-progress-wrap">
-                <div class="gb-progress-meta">
-                  <span id="gbDeadlineLabel" data-i18n="gb_deadline">結單倒數 · 12/10 23:59 截止</span>
-                  <span class="gb-progress-pct" id="gbProgressPct">剩餘 --%</span>
-                </div>
-                <div class="gb-progress-track">
-                  <div class="gb-progress-fill" id="gbProgressFill"></div>
-                </div>
-              </div>
-              <div id="gbLiveWrap">
-                <p class="gb-encore-note" id="gbEncoreNote" data-i18n="gb_encore_note">因好評不斷特別加開最後延長至 12/14 23:59，錯過不再開；單筆滿 $500 還可抽 iPad mini 256GB 等好禮。</p>
-                <a class="btn-mono btn-mono--solid gb-cta-sheen" id="gbOrderBtn" href="https://wantitall.bvshop.tw/one/ansonann_" target="_blank" rel="noopener noreferrer" data-i18n="gb_live_btn">前往官方團購頁下單 ↗</a>
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="gb-guide-section">
-          <p class="page-kicker" data-i18n="gb_guide_kicker">SIZE GUIDE &amp; STYLING</p>
-          <h2 class="gb-guide-title" data-i18n="gb_guide_title">尺寸參考與模特實穿</h2>
-          <div class="gb-ref-grid">
-            <figure class="gb-ref-card">
-              <div class="gb-ref-media gb-ref-media--contain">
-                <img class="gb-ref-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-15.jpg" data-ref-caption="尺寸參考表（褲子與外套）" alt="褲子與外套尺寸參考表" loading="lazy" />
-              </div>
-              <figcaption class="gb-ref-cap" data-i18n="gb_size_chart_cap">褲子與外套尺寸參考表（點擊放大）</figcaption>
-            </figure>
-            <figure class="gb-ref-card">
-              <div class="gb-ref-media">
-                <img class="gb-ref-img" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="images/gb-16.jpg" data-ref-caption="模特實穿對照｜左：高先生（185/70，外套 L） · 右：梓宸（172/54，外套褲子 M）" alt="高先生與梓宸實穿合照" loading="lazy" />
-              </div>
-              <figcaption class="gb-ref-cap" data-i18n="gb_model_photo_cap">模特實穿｜左：高先生（L） · 右：梓宸（M）</figcaption>
-            </figure>
-            <figure class="gb-ref-card">
-              <div class="gb-ref-media gb-ref-media--video">
-                <iframe data-iframe-src="https://www.youtube.com/embed/rmPALjSm4SY?autoplay=1&mute=1&loop=1&playlist=rmPALjSm4SY&playsinline=1&rel=0" title="穿搭展示影片" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-              </div>
-              <figcaption class="gb-ref-cap" data-i18n="gb_shorts_title">穿搭展示影片</figcaption>
-            </figure>
-          </div>
-          <div class="gb-model-box">
-            <p class="gb-model-heading" data-i18n="gb_model_heading">模特尺寸參考</p>
-            <ul class="gb-model-list">
-              <li data-i18n="gb_model_anson">梓宸（右邊模特）：身高 172 cm、體重 54 kg，外套與褲子均選擇 M 號</li>
-              <li data-i18n="gb_model_gao">高先生（左邊模特）：身高 185 cm、體重 70 kg，外套尺寸 L 號</li>
-            </ul>
-            <p class="gb-model-note" data-i18n="gb_model_note">※ 實穿照片僅供視覺參考，實際穿著效果將因個人身型比例而異，建議依個人穿著習慣挑選合適尺碼。若身高超出建議區間，建議先測量自身腿長或常穿褲款之褲長，再與尺寸表數據進行比對選購。</p>
-          </div>
-        </div>
-
       </div>
     </section>
-    <div class="gb-sticky-bar" id="gbStickyBar" aria-label="限時團購快速下單">
-      <div class="gb-sticky-info">
-        <span class="gb-sticky-label" id="gbStickyStatus" data-i18n="gb_status_live">最後把握！！！錯過不再！！</span>
-        <span class="gb-sticky-time" id="gbStickyTime">--天 --:--:--</span>
-      </div>
-      <a class="btn-mono btn-mono--solid gb-cta-sheen gb-sticky-btn" id="gbStickyBtn" href="https://wantitall.bvshop.tw/one/ansonann_" target="_blank" rel="noopener noreferrer" data-i18n="gb_sticky_btn">立即下單 ↗</a>
-    </div>
 
     <!-- PAGE 3: ABOUT -->
+
     <section class="page" id="page-about" data-page="about">
       <div class="about-wrap">
         <p class="page-kicker" data-i18n="about_kicker">關於</p>
@@ -721,6 +595,12 @@
           shop_badge: 'COMING SOON',
           shop_headline: '籌備中，敬請期待',
           shop_desc: '正在為大家挑選日常好物，全新選品即將登場。',
+          gb_ended_kicker: 'LIMITED GROUP BUY',
+          gb_ended_title: '限時團購',
+          gb_ended_badge: 'CLOSED',
+          gb_ended_headline: '本次團購已結束',
+          gb_ended_desc: '感謝大家這段期間的支持與參與，敬請期待下次活動與新品開團。',
+
 
           nav_links: '官方連結',
           share: '分享',
@@ -814,6 +694,12 @@
           shop_badge: 'COMING SOON',
           shop_headline: '筹备中，敬请期待',
           shop_desc: '正在为大家挑选日常好物，全新选品即将登场。',
+          gb_ended_kicker: 'LIMITED GROUP BUY',
+          gb_ended_title: '限时团购',
+          gb_ended_badge: 'CLOSED',
+          gb_ended_headline: '本次团购已结束',
+          gb_ended_desc: '感谢大家这段期间的支持与参与，敬请期待下次活动与新品开团。',
+
 
           nav_links: '官方链接',
           share: '分享',
@@ -907,6 +793,12 @@
           shop_badge: 'COMING SOON',
           shop_headline: 'Coming Soon — Stay Tuned',
           shop_desc: 'Curating everyday essentials — new selections launching soon.',
+          gb_ended_kicker: 'LIMITED GROUP BUY',
+          gb_ended_title: 'GROUP BUY',
+          gb_ended_badge: 'CLOSED',
+          gb_ended_headline: 'This Group Buy Has Ended',
+          gb_ended_desc: 'Thank you for your support. Stay tuned for our next release and future events.',
+
 
           nav_links: 'LINKS',
           share: 'SHARE',
@@ -1085,101 +977,7 @@
       document.getElementById('desktopShareBtn').addEventListener('click', handleShare);
       document.getElementById('mobileShareBtn').addEventListener('click', handleShare);
 
-      // Group Buy Gallery + YouTube Player Auto-Advance + Photo Auto-Scroll
-      const gbSlides = Array.from(document.querySelectorAll('#gbStage .gb-slide'));
-      const gbThumbs = Array.from(document.querySelectorAll('#gbThumbs .gb-thumb'));
-      const gbCaption = document.getElementById('gbCaption');
-      let gbIndex = 0;
-      let photoTimer = null;
-      let ytPlayer = null;
-      let ytReady = false;
       let activePageId = 'home';
-
-      function stopPhotoAutoPlay() {
-        if (photoTimer) {
-          clearInterval(photoTimer);
-          photoTimer = null;
-        }
-      }
-
-      function startPhotoAutoPlay() {
-        stopPhotoAutoPlay();
-        if (activePageId !== 'groupbuy' || gbIndex === 0) return;
-        photoTimer = setInterval(() => {
-          if (activePageId !== 'groupbuy' || document.getElementById('lightbox').classList.contains('is-open')) return;
-          const nextIdx = gbIndex + 1 >= gbSlides.length ? 1 : gbIndex + 1;
-          showGbSlide(nextIdx, false);
-        }, 3200);
-      }
-
-      function showGbSlide(idx, restartAuto) {
-        gbIndex = (idx + gbSlides.length) % gbSlides.length;
-        gbSlides.forEach((s, i) => s.classList.toggle('is-active', i === gbIndex));
-        gbThumbs.forEach((t, i) => t.classList.toggle('is-active', i === gbIndex));
-        const activeSlide = gbSlides[gbIndex];
-        gbCaption.textContent = activeSlide.getAttribute('data-caption') || '';
-        const isVideo = activeSlide.getAttribute('data-type') === 'video';
-
-        if (isVideo) {
-          stopPhotoAutoPlay();
-          if (ytPlayer && ytReady && activePageId === 'groupbuy') {
-            try { ytPlayer.playVideo(); } catch (e) {}
-          }
-        } else {
-          if (ytPlayer && ytReady) {
-            try { ytPlayer.pauseVideo(); } catch (e) {}
-          }
-          if (restartAuto !== false) startPhotoAutoPlay();
-        }
-      }
-
-      function initYtPlayer() {
-        if (ytPlayer || !window.YT || !window.YT.Player) return;
-        ytPlayer = new window.YT.Player('gbYtMount', {
-          videoId: 'bURbfZ1POFk',
-          playerVars: {
-            autoplay: 0,
-            mute: 1,
-            playsinline: 1,
-            rel: 0,
-            modestbranding: 1,
-            controls: 1
-          },
-          events: {
-            onReady: () => {
-              ytReady = true;
-              if (activePageId === 'groupbuy' && gbIndex === 0) {
-                try { ytPlayer.mute(); ytPlayer.playVideo(); } catch (e) {}
-              }
-            },
-            onStateChange: (ev) => {
-              // When video finishes (state 0), jump to first outfit photo & start auto-scroll
-              if (ev.data === 0) {
-                showGbSlide(1, true);
-              }
-            }
-          }
-        });
-      }
-
-      if (window.YT && window.YT.Player) {
-        initYtPlayer();
-      } else {
-        const prevReady = window.onYouTubeIframeAPIReady;
-        window.onYouTubeIframeAPIReady = () => {
-          if (typeof prevReady === 'function') prevReady();
-          initYtPlayer();
-        };
-        const ytScript = document.createElement('script');
-        ytScript.src = 'https://www.youtube.com/iframe_api';
-        ytScript.async = true;
-        document.head.appendChild(ytScript);
-      }
-
-      gbThumbs.forEach((thumb, i) => thumb.addEventListener('click', () => showGbSlide(i, true)));
-      document.getElementById('gbPrevBtn').addEventListener('click', () => showGbSlide(gbIndex - 1, true));
-      document.getElementById('gbNextBtn').addEventListener('click', () => showGbSlide(gbIndex + 1, true));
-
 
       // Routing + Mobile MutationObserver
       const pages = document.querySelectorAll('.page');
@@ -1267,18 +1065,6 @@
           } catch (e) {}
         }
 
-        if (activePageId === 'groupbuy') {
-          if (gbIndex === 0 && ytPlayer && ytReady) {
-            try { ytPlayer.mute(); ytPlayer.playVideo(); } catch (e) {}
-          } else if (gbIndex > 0) {
-            startPhotoAutoPlay();
-          }
-        } else {
-          stopPhotoAutoPlay();
-          if (ytPlayer && ytReady) {
-            try { ytPlayer.pauseVideo(); } catch (e) {}
-          }
-        }
       }
 
       navTriggers.forEach((btn) => btn.addEventListener('click', () => switchPage(btn.getAttribute('data-target'), 'push')));
@@ -1326,83 +1112,6 @@
         });
       });
 
-      // Encore 2-Banner Carousel (extend-01 & extend-02)
-      const gbEncoreSlides = Array.from(document.querySelectorAll('.gb-encore-slide'));
-      const gbEncoreDots = Array.from(document.querySelectorAll('.gb-encore-dot'));
-      const gbEncoreCapEl = document.getElementById('gbEncoreCap');
-      const gbEncoreBannerEl = document.getElementById('gbEncoreBanner');
-      let gbEncoreIdx = 0;
-      let gbEncoreTimer = null;
-
-      function renderEncoreBanner(nextIdx) {
-        if (!gbEncoreSlides.length) return;
-        gbEncoreIdx = (nextIdx + gbEncoreSlides.length) % gbEncoreSlides.length;
-        gbEncoreSlides.forEach((s, i) => s.classList.toggle('is-active', i === gbEncoreIdx));
-        gbEncoreDots.forEach((d, i) => d.classList.toggle('is-active', i === gbEncoreIdx));
-        if (gbEncoreCapEl) {
-          gbEncoreCapEl.textContent = t(gbEncoreIdx === 0 ? 'gb_encore_cap1' : 'gb_encore_cap2');
-        }
-      }
-
-      function stopEncoreAutoPlay() {
-        if (gbEncoreTimer) { clearInterval(gbEncoreTimer); gbEncoreTimer = null; }
-      }
-
-      function startEncoreAutoPlay() {
-        stopEncoreAutoPlay();
-        gbEncoreTimer = setInterval(() => {
-          if (activePageId === 'groupbuy' && !document.hidden) {
-            renderEncoreBanner(gbEncoreIdx + 1);
-          }
-        }, 4500);
-      }
-
-      const gbEncorePrevBtn = document.getElementById('gbEncorePrev');
-      const gbEncoreNextBtn = document.getElementById('gbEncoreNext');
-      if (gbEncorePrevBtn) gbEncorePrevBtn.addEventListener('click', () => { renderEncoreBanner(gbEncoreIdx - 1); startEncoreAutoPlay(); });
-      if (gbEncoreNextBtn) gbEncoreNextBtn.addEventListener('click', () => { renderEncoreBanner(gbEncoreIdx + 1); startEncoreAutoPlay(); });
-      gbEncoreDots.forEach((dot) => {
-        dot.addEventListener('click', () => {
-          renderEncoreBanner(Number(dot.getAttribute('data-encore-dot')) || 0);
-          startEncoreAutoPlay();
-        });
-      });
-
-      if (gbEncoreBannerEl) {
-        let encoreTouchX = 0;
-        gbEncoreBannerEl.addEventListener('touchstart', (e) => { encoreTouchX = e.changedTouches[0].clientX; }, { passive: true });
-        gbEncoreBannerEl.addEventListener('touchend', (e) => {
-          const dx = e.changedTouches[0].clientX - encoreTouchX;
-          if (Math.abs(dx) > 40) {
-            renderEncoreBanner(gbEncoreIdx + (dx < 0 ? 1 : -1));
-            startEncoreAutoPlay();
-          }
-        }, { passive: true });
-      }
-
-      const gbEncoreImgs = Array.from(document.querySelectorAll('.gb-encore-img'));
-      gbEncoreSlides.forEach((slide, idx) => {
-        slide.addEventListener('click', () => {
-          openLightbox(gbEncoreImgs.map((el, i) => ({
-            src: el.getAttribute('data-src') ? resolveAssetPath(el.getAttribute('data-src')) : el.src,
-            caption: gbEncoreSlides[i].getAttribute('data-encore-caption') || el.alt || ''
-          })), idx);
-        });
-      });
-
-      startEncoreAutoPlay();
-
-      const gbRefImgs = Array.from(document.querySelectorAll('.gb-ref-img'));
-
-      gbRefImgs.forEach((img, idx) => {
-        img.addEventListener('click', () => {
-          openLightbox(gbRefImgs.map((el) => ({
-            src: el.getAttribute('data-src') ? resolveAssetPath(el.getAttribute('data-src')) : el.src,
-            caption: el.getAttribute('data-ref-caption') || el.alt || ''
-          })), idx);
-        });
-      });
-
       document.getElementById('lbCloseBtn').addEventListener('click', closeLightbox);
 
       document.getElementById('lbPrevBtn').addEventListener('click', () => { lbIdx = (lbIdx - 1 + lbItems.length) % lbItems.length; renderLightbox(); });
@@ -1422,125 +1131,7 @@
         homeGalleryEl.querySelectorAll('img').forEach((img) => { img.setAttribute('draggable', 'false'); });
       }
 
-      // Group Buy Countdown & Minimalist Black-Line Progress Bar (Synced to Server UTC+8)
-      const GB_START_MS = new Date('2026-12-05T00:00:00+08:00').getTime();
-      const GB_END_MS = new Date('2026-12-14T23:59:59+08:00').getTime();
-      const gbCdDaysEl = document.getElementById('gbCdDays');
-      const gbCdHoursEl = document.getElementById('gbCdHours');
-      const gbCdMinsEl = document.getElementById('gbCdMins');
-      const gbCdSecsEl = document.getElementById('gbCdSecs');
-      const gbProgressFillEl = document.getElementById('gbProgressFill');
-      const gbProgressPctEl = document.getElementById('gbProgressPct');
-      const gbStatusLabelEl = document.getElementById('gbStatusLabel');
-      const gbOrderBtnEl = document.getElementById('gbOrderBtn');
-      const gbStickyStatusEl = document.getElementById('gbStickyStatus');
-      const gbStickyTimeEl = document.getElementById('gbStickyTime');
-      const gbStickyBtnEl = document.getElementById('gbStickyBtn');
-      const gbNavTriggerEls = Array.from(document.querySelectorAll('.nav-trigger[data-target="groupbuy"]'));
-      const gbMainTitleEl = document.getElementById('gbMainTitle');
-      const gbEncoreNoteEl = document.getElementById('gbEncoreNote');
-
-      let serverTimeBaseMs = null;
-      let perfTimeBaseMs = 0;
-
-      function getAuthoritativeNow() {
-        if (serverTimeBaseMs !== null) {
-          return serverTimeBaseMs + (performance.now() - perfTimeBaseMs);
-        }
-        return Date.now();
-      }
-
-      async function syncServerTime() {
-        if (window.location.protocol === 'file:') return;
-        try {
-          const reqStart = performance.now();
-          const res = await fetch('/favicon.ico?ts=' + Math.random().toString(36).slice(2), { method: 'HEAD', cache: 'no-store' });
-          const reqEnd = performance.now();
-          const dateHdr = res.headers.get('Date');
-          if (dateHdr) {
-            const parsed = Date.parse(dateHdr);
-            if (!Number.isNaN(parsed)) {
-              serverTimeBaseMs = parsed + (reqEnd - reqStart) / 2;
-              perfTimeBaseMs = reqEnd;
-              updateGroupBuyCountdown();
-            }
-          }
-        } catch (e) {}
-      }
-
-      function updateGroupBuyCountdown() {
-        if (!gbCdDaysEl || !gbProgressFillEl) return;
-        const now = getAuthoritativeNow();
-        const total = Math.max(1, GB_END_MS - GB_START_MS);
-        const forceClosed = new URLSearchParams(window.location.search).get('preview') === 'closed';
-        const remaining = forceClosed ? 0 : Math.max(0, GB_END_MS - now);
-
-        const totalSec = Math.floor(remaining / 1000);
-        const days = Math.floor(totalSec / 86400);
-        const hours = Math.floor((totalSec % 86400) / 3600);
-        const mins = Math.floor((totalSec % 3600) / 60);
-        const secs = totalSec % 60;
-
-        const dStr = String(days).padStart(2, '0');
-        const hStr = String(hours).padStart(2, '0');
-        const mStr = String(mins).padStart(2, '0');
-        const sStr = String(secs).padStart(2, '0');
-
-        gbCdDaysEl.textContent = dStr;
-        gbCdHoursEl.textContent = hStr;
-        gbCdMinsEl.textContent = mStr;
-        gbCdSecsEl.textContent = sStr;
-
-        if (gbStickyTimeEl) {
-          gbStickyTimeEl.textContent = dStr + t('cd_days') + ' ' + hStr + ':' + mStr + ':' + sStr;
-        }
-
-        const rawPct = Math.max(0, Math.min(100, (remaining / total) * 100));
-        const displayPct = remaining > 0 ? Math.max(1, Math.round(rawPct)) : 0;
-        const barWidth = remaining > 0 ? Math.max(2, rawPct) : 0;
-
-        gbProgressFillEl.style.width = barWidth.toFixed(2) + '%';
-        if (gbProgressPctEl) {
-          gbProgressPctEl.textContent = t('gb_remain_prefix') + displayPct + t('gb_remain_suffix');
-        }
-
-        if (remaining <= 0) {
-          gbNavTriggerEls.forEach((el) => { el.textContent = t('nav_groupbuy_closed'); });
-          if (gbMainTitleEl) gbMainTitleEl.textContent = t('gb_title_closed');
-          if (gbEncoreNoteEl) gbEncoreNoteEl.style.display = 'none';
-          if (gbStatusLabelEl) { gbStatusLabelEl.textContent = t('gb_status_closed'); gbStatusLabelEl.classList.add('is-closed'); }
-          if (gbStickyStatusEl) { gbStickyStatusEl.textContent = t('gb_status_closed'); gbStickyStatusEl.classList.add('is-closed'); }
-          if (gbOrderBtnEl) {
-            gbOrderBtnEl.textContent = t('gb_closed_btn');
-            gbOrderBtnEl.classList.add('btn-mono--disabled');
-            gbOrderBtnEl.removeAttribute('href');
-          }
-          if (gbStickyBtnEl) {
-            gbStickyBtnEl.textContent = t('gb_closed_btn');
-            gbStickyBtnEl.classList.add('btn-mono--disabled');
-            gbStickyBtnEl.removeAttribute('href');
-          }
-        } else {
-          gbNavTriggerEls.forEach((el) => { el.textContent = t('nav_groupbuy'); });
-          if (gbMainTitleEl) gbMainTitleEl.textContent = t('gb_title');
-          if (gbEncoreNoteEl) gbEncoreNoteEl.style.display = '';
-          if (gbStatusLabelEl) { gbStatusLabelEl.textContent = t('gb_status_live'); gbStatusLabelEl.classList.remove('is-closed'); }
-          if (gbStickyStatusEl) { gbStickyStatusEl.textContent = t('gb_status_live'); gbStickyStatusEl.classList.remove('is-closed'); }
-          if (gbOrderBtnEl) {
-            gbOrderBtnEl.textContent = t('gb_live_btn');
-            gbOrderBtnEl.classList.remove('btn-mono--disabled');
-          }
-          if (gbStickyBtnEl) {
-            gbStickyBtnEl.textContent = t('gb_sticky_btn');
-            gbStickyBtnEl.classList.remove('btn-mono--disabled');
-          }
-        }
-      }
       applyLanguage(currentLang, false);
-      updateGroupBuyCountdown();
-      setInterval(updateGroupBuyCountdown, 1000);
-      syncServerTime();
-      document.addEventListener('visibilitychange', () => { if (!document.hidden) syncServerTime(); });
 
     })();
   </script>
