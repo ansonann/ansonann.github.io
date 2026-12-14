@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ansonann.pages.dev/sitemap.txt
+Sitemap: https://ansonann.pages.dev/sitemap.xml
